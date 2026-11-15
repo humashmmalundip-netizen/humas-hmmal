@@ -3,97 +3,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dashboard dan Simulasi SparePart Hub</title>
+<meta name="color-scheme" content="light">
+<title>Dashboard Admin | SparePart Hub</title>
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg1:#17404b;--bg2:#3a8a78;--card:#ffffff;--ink:#17404b;--sub:#3f5b63;--glass:rgba(255,255,255,.16);--line:rgba(255,255,255,.55);--ok:#1e9e6a;--warn:#c98a00;--bad:#d64545;--accent:#2e8b7a;--chip:#eef5f5}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#10333c;--ink:#e6f2f1;--sub:#a9c7c6;--chip:#17424d}}
-:root[data-theme="dark"]{--card:#10333c;--ink:#e6f2f1;--sub:#a9c7c6;--chip:#17424d}
+:root{box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--page:#e6f0fb;--panel:#ffffff;--ink:#151515;--sub:#5b6573;--line:#e6ebf2;--chip:#f3f6fb;--rail:#151515;
+--blue:#dbeafb;--lav:#e6dcf6;--mint:#d9f0de;--cream:#f8efcf;--dk:#1b1b1b;--acc:#3b82d4;--focus:#2563eb;--bad:#c0392b;
+--ok-bg:#d8f1de;--ok-t:#1d6a3a;--wn-bg:#fdeec6;--wn-t:#7a5200;--bd-bg:#fbdcdc;--bd-t:#912d2d}
+:root[data-theme="dark"]{color-scheme:dark;--page:#0e1726;--panel:#171f2e;--ink:#f2f5fa;--sub:#a7b3c5;--line:#2a3548;--chip:#1f2a3c;--rail:#0a0f18;--blue:#1f3350;--lav:#2d2748;--mint:#1b3a2d;--cream:#3d3418;--dk:#05080e;--acc:#6aa9f0;--focus:#8ab8ff;
+--ok-bg:#1d5a47;--ok-t:#d6f5e8;--wn-bg:#6b4a08;--wn-t:#ffe9b8;--bd-bg:#6e2a2a;--bd-t:#ffdcdc}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;font-family:Calibri,Arial,sans-serif;color:#fff;background:linear-gradient(135deg,var(--bg1),var(--bg2));background-attachment:fixed;min-height:100vh}
-.wrap{max-width:1200px;margin:0 auto;padding:20px 16px 40px}
-.brand{letter-spacing:.2em;font-weight:700;font-size:13px}
-h1{margin:4px 0 2px;font-size:clamp(26px,5vw,38px)}
-.lead{margin:0 0 16px;opacity:.85;font-style:italic}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
-.kpi{border-radius:16px;padding:12px 14px;border:1px solid var(--line);background:var(--glass)}
-.kpi:nth-child(odd){background:var(--card);color:var(--ink)}
-.kpi b{display:block;font-size:13px}.kpi strong{display:block;font-size:clamp(20px,3vw,28px);margin:4px 0}.kpi small{opacity:.8;font-size:11px}
-.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-bottom:12px}
-@media(max-width:860px){.grid,.grid2{grid-template-columns:1fr!important}}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.panel{border-radius:18px;padding:14px;border:1px solid var(--line);background:var(--glass);min-width:0}
-.panel.w{background:var(--card);color:var(--ink)}
-h2{margin:0 0 10px;font-size:17px}
-.rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
-.tile{background:var(--card);color:var(--ink);border-radius:12px;padding:8px;border:2px solid transparent;cursor:pointer;text-align:left;font:inherit;position:relative}
-.tile:focus-visible{outline:3px solid #ffd54a}
-.tile.sel{border-color:#ffd54a}
-.tile .r{font-size:11px;color:var(--sub);display:flex;justify-content:space-between}
-.tile .n{font-size:12px;font-weight:700;min-height:30px;margin:2px 0}
-.tile .u{font-size:20px;font-weight:700}
-.led{width:10px;height:10px;border-radius:50%;background:#9aa;display:inline-block}
-.tile.lit{animation:pulse .6s infinite alternate;border-color:#ffd54a}
-.tile.lit .led{background:#ffd54a;box-shadow:0 0 10px 3px #ffd54a}
+body{margin:0;font:15px/1.5 Inter,"Segoe UI",Calibri,Arial,sans-serif;color:var(--ink);background:var(--page);min-height:100vh}
+.skip{position:absolute;left:12px;top:-60px;background:#fff;color:#151515;padding:10px 14px;border-radius:10px;z-index:10;font-weight:700}
+.skip:focus{top:12px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:where(a,button,input,select):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.app{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0;min-height:calc(100vh - 24px);margin:12px;background:var(--rail);border-radius:30px;overflow:hidden}
+.rail{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 8px;color:#fff}
+.logo{width:48px;height:48px;border-radius:14px;background:#f8efcf;display:flex;align-items:flex-end;justify-content:center;gap:3px;padding:12px 0;margin-bottom:22px}
+.logo b{width:5px;background:#151515;border-radius:2px}
+.rail nav{display:flex;flex-direction:column;gap:10px;width:100%}
+.rail a{display:flex;flex-direction:column;align-items:center;gap:4px;color:#a9a9a9;text-decoration:none;font-size:12px;font-weight:600;padding:10px 2px;border-radius:14px;min-height:64px;position:relative}
+.rail a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.rail a svg{width:26px;height:26px}
+.rail a[aria-current="page"]{color:#fff;background:rgba(255,255,255,.12)}
+.rail a[aria-current="page"]::before{content:"";position:absolute;left:-8px;top:14px;bottom:14px;width:3px;border-radius:3px;background:#fff}
+.main{background:var(--panel);border-radius:28px 0 0 28px;margin:0;padding:28px 32px 36px;min-width:0;border-radius:28px;margin:0 0 0 0}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(28px,3.5vw,38px);line-height:1.15;font-weight:800;outline:none}
+.sub{margin:6px 0 0;color:var(--sub);max-width:64ch}
+.pill{background:var(--chip);border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:13px;font-weight:700}
+h2{margin:0 0 12px;font-size:20px;font-weight:800;line-height:1.3}
+section.view{display:none}section.view.on{display:block}
+.row1{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;margin-bottom:28px;align-items:start}
+.row2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
+.sg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;align-items:start}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:1100px){.row1,.row2,.sg{grid-template-columns:1fr}}
+@media(max-width:700px){.kp{grid-template-columns:1fr}.main{padding:20px 16px 28px}}
+@media(max-width:820px){.app{grid-template-columns:1fr;margin:0;border-radius:0}.rail{flex-direction:row;padding:10px 12px;justify-content:flex-start}.logo{margin:0 8px 0 0;width:42px;height:42px;flex:none}.rail nav{flex-direction:row}.rail a{flex:1;min-height:56px}.rail a[aria-current="page"]::before{display:none}.main{border-radius:24px 24px 0 0}}
+.cc{background:var(--blue);border-radius:24px;padding:20px;color:#151515}
+.cc .lab{font-size:14px;font-weight:600;color:#33445c}.cc .big{font-size:clamp(28px,3vw,38px);font-weight:800;line-height:1.15;margin:4px 0 2px;font-variant-numeric:tabular-nums}.cc .s2{font-size:13px;color:#33445c;margin-bottom:8px}
+.ac{border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:6px;min-height:200px;color:#151515}
+.ac.lav{background:var(--lav)}.ac.mint{background:var(--mint)}.ac.cream{background:var(--cream)}
+.ac .t{font-size:14px;font-weight:700}.ac .v{font-size:clamp(24px,2.4vw,32px);font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}.ac .s{font-size:13px;color:#3a4350}
+.ac .f{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ac .ic{width:46px;height:46px;border-radius:14px;background:#fff;display:grid;place-items:center;color:#151515}.ac .ic svg{width:24px;height:24px}
+.ac .d{font-size:13px;font-weight:700}
+.card{background:var(--panel);min-width:0}
+.scroll{overflow:auto;max-height:430px;border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{position:sticky;top:0;background:var(--panel);text-align:left;font-size:13px;color:var(--sub);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+tbody tr:hover{background:var(--chip)}
+.pn{display:flex;align-items:center;gap:12px}.pn i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--dk);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px}
+.pn b{display:block;line-height:1.25}.pn small{color:var(--sub);font-size:12px}
+.num{text-align:right;font-variant-numeric:tabular-nums}th.num{text-align:right}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:4px 11px;border-radius:99px;white-space:nowrap}
+.Aman{background:var(--ok-bg);color:var(--ok-t)}.Menipis{background:var(--wn-bg);color:var(--wn-t)}.Habis{background:var(--bd-bg);color:var(--bd-t)}
+.dkc{background:var(--dk);color:#fff;border-radius:24px;padding:20px}
+.dkc h2{color:#fff}
+.dkc ul{list-style:none;margin:0;padding:0;max-height:430px;overflow:auto}
+.dkc li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border-radius:14px;background:rgba(255,255,255,.1);margin-bottom:8px}
+.dkc li small{display:block;font-size:13px;color:#c6ccd6}
+.dkc li.empty{justify-content:center;color:#c6ccd6}
+.cnt{margin-left:8px;background:#dbeafb;color:#151515;border-radius:99px;font-size:13px;padding:2px 10px;font-weight:800;vertical-align:middle}
+svg{display:block}.ax{fill:#33445c;font-size:12px}.tip{fill:#fff;font-size:12px;font-weight:700}
+.rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.tile{background:var(--chip);color:var(--ink);border-radius:18px;padding:12px;min-height:116px;border:2px solid transparent;cursor:pointer;text-align:left;font:inherit;display:flex;flex-direction:column;gap:3px;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-2px);border-color:var(--line)}
+.tile[aria-pressed="true"]{border-color:var(--ink);background:var(--panel);box-shadow:0 4px 14px rgba(21,21,21,.12)}
+.tile .r{font-size:12px;color:var(--sub);display:flex;justify-content:space-between;align-items:center}
+.tile .n{font-size:13px;font-weight:700;line-height:1.25;flex:1}.tile .u{font-size:24px;font-weight:800;line-height:1.1}
+.led{width:10px;height:10px;border-radius:50%;background:#b6bfcc;display:inline-block}
+.tile.lit{animation:pulse .6s infinite alternate;border-color:#f2b705}
+.tile.lit .led{background:#f2b705;box-shadow:0 0 10px 3px #f2b705}
 @keyframes pulse{to{transform:scale(1.04)}}
-@media(prefers-reduced-motion:reduce){.tile.lit{animation:none}}
-.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;color:#fff}
-.Aman{background:var(--ok)}.Menipis{background:var(--warn)}.Habis{background:var(--bad)}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-button.b{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 12px;cursor:pointer;background:var(--accent);color:#fff}
-button.b.alt{background:var(--chip);color:var(--ink)}button.b.on{background:#d64545}
-button.b:focus-visible{outline:3px solid #ffd54a}
-input[type=range]{width:100%}
-.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
-.stat div{background:var(--chip);border-radius:10px;padding:8px;text-align:center}.stat b{display:block;font-size:20px}.stat small{color:var(--sub)}
-.log{list-style:none;margin:0;padding:0;max-height:150px;overflow:auto;font-size:13px}
-.log li{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.2)}.log time{opacity:.7;margin-right:6px}
-svg{width:100%;height:auto;display:block}
-.ax{fill:var(--sub);font-size:11px}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:6px 4px;border-bottom:1px solid rgba(128,128,128,.25)}
-.scroll{overflow-x:auto}
-.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#17404b;color:#fff;padding:10px 16px;border-radius:12px;border:1px solid #fff;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw}
+@media(prefers-reduced-motion:reduce){.tile.lit{animation:none}*{transition:none!important}}
+.panelb{background:var(--blue);border-radius:24px;padding:20px;color:#151515;margin-bottom:24px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.stat div{background:#fff;border-radius:16px;padding:10px;text-align:center}.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.stat small{color:#4a5568;font-size:12px}
+.hint{font-size:13px;color:#33445c}
+input[type=range]{width:100%;height:32px;accent-color:#151515;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+button.b{font:inherit;font-weight:700;min-height:44px;border:0;border-radius:99px;padding:10px 20px;cursor:pointer;background:#151515;color:#fff;transition:filter .15s,transform .1s}
+button.b:hover{filter:brightness(1.4)}button.b:active{transform:scale(.97)}
+button.b.alt{background:#fff;color:#151515;border:1px solid #c9d6e6}button.b.alt:hover{filter:none;background:#f1f6fc}
+button.b.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+.log{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto;font-size:14px}
+.log li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.15)}.log time{color:#aeb6c4;margin-right:8px;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:#c6ccd6;margin:12px 0 0}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#151515;color:#fff;padding:12px 20px;border-radius:99px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;z-index:20}
 .toast.show{opacity:1}
-.note{font-size:12px;opacity:.85;margin-top:14px;font-style:italic}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="brand">SPAREPART HUB</div>
-  <h1>Dashboard dan Simulasi Gudang Pintar IoT</h1>
-  <p class="lead">Pilih rak, ubah berat sensor, atau buat pesanan untuk melihat perubahan pada dashboard.</p>
+<a class="skip" href="#isi">Lewati ke konten</a>
+<div class="app">
+  <aside class="rail">
+    <div class="logo" aria-hidden="true"><b style="height:14px"></b><b style="height:24px"></b><b style="height:19px"></b></div>
+    <nav aria-label="Navigasi utama">
+      <a href="#dashboard" id="n-dashboard" title="Dashboard Admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
+      <a href="#simulasi" id="n-simulasi" title="Simulasi Gudang Pintar IoT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Simulasi</a>
+    </nav>
+  </aside>
 
-  <section class="kpis" id="kpis" aria-label="Ringkasan"></section>
-
-  <div class="grid">
-    <section class="panel" aria-label="Rak pintar">
-      <h2>Rak Pintar (klik rak untuk memilih)</h2>
-      <div class="rack" id="rack"></div>
-    </section>
-    <section class="panel w" aria-label="Panel simulasi">
-      <h2>Panel Simulasi</h2>
-      <div id="sim"></div>
-      <div class="row">
-        <button class="b alt" id="auto" aria-pressed="false">Mulai pesanan otomatis</button>
-        <button class="b alt" id="sync">Sinkronkan catatan sistem</button>
-        <button class="b alt" id="reset">Reset simulasi</button>
+  <main class="main" id="isi">
+    <section class="view" id="v-dashboard" aria-labelledby="h-dashboard">
+      <div class="top"><div><h1 id="h-dashboard" tabindex="-1">Dashboard Admin</h1><p class="sub">Pantau stok gudang, penjualan, dan peringatan restock dalam satu layar.</p></div><span class="pill">Data simulasi</span></div>
+      <div class="row1">
+        <div><h2>Omzet</h2><div class="cc"><div class="lab">Omzet 14 Hari</div><div class="big" id="rev"></div><div class="s2" id="revs"></div><div id="c1"></div></div></div>
+        <div><h2>Ringkasan Stok</h2><div class="kp" id="kpis"></div></div>
+      </div>
+      <div class="row2">
+        <div class="card"><h2>Stok Gudang per Part</h2><div class="scroll" tabindex="0" role="region" aria-label="Tabel stok gudang, dapat digulir"><table><caption class="vh">Stok gudang per part</caption><thead><tr><th scope="col">Part</th><th scope="col">Rak</th><th scope="col" class="num">Stok</th><th scope="col" class="num">Batas Min</th><th scope="col">Status</th><th scope="col" class="num">Harga</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+        <div class="dkc"><h2>Peringatan Stok Menipis<span class="cnt" id="cnt"></span></h2><ul id="alerts"></ul></div>
       </div>
     </section>
-  </div>
 
-  <div class="grid2">
-    <section class="panel w"><h2>Tren Omzet Harian (Rp)</h2><div id="c1"></div></section>
-    <section class="panel w"><h2>Stok per Kategori (unit)</h2><div id="c2"></div></section>
-  </div>
-
-  <div class="grid2">
-    <section class="panel w"><h2>Peringatan Stok Menipis</h2><div class="scroll" id="alerts"></div></section>
-    <section class="panel"><h2>Log Sensor dan Scan Label</h2><ul class="log" id="log" aria-live="polite"></ul></section>
-  </div>
-  <p class="note">Alur simulasi: pesanan dibuat, lampu rak menyala (pick-to-light), sensor berat membaca pengurangan, stok dan peringatan diperbarui otomatis. Jumlah stok = berat terbaca sensor dibagi berat per satuan.</p>
+    <section class="view" id="v-simulasi" aria-labelledby="h-simulasi">
+      <div class="top"><div><h1 id="h-simulasi" tabindex="-1">Simulasi Gudang Pintar IoT</h1><p class="sub">Pilih rak, ubah berat sensor, atau buat pesanan. Hasilnya langsung tampil di Dashboard Admin.</p></div><span class="pill">Data simulasi</span></div>
+      <div class="sg">
+        <div class="card"><h2>Rak Pintar</h2><div class="rack" id="rack"></div></div>
+        <div>
+          <div class="panelb"><h2>Panel Simulasi</h2><div id="sim"></div>
+            <div class="row">
+              <button class="b alt" id="auto" aria-pressed="false">Mulai pesanan otomatis</button>
+              <button class="b alt" id="sync">Sinkronkan catatan sistem</button>
+              <button class="b alt" id="reset">Reset simulasi</button>
+            </div>
+          </div>
+          <div class="dkc"><h2>Log Sensor dan Scan Label</h2><ul class="log" id="log"></ul>
+            <p class="note">Alur: pesanan dibuat, lampu rak menyala (pick-to-light), sensor berat membaca pengurangan, lalu stok dan Dashboard Admin diperbarui. Jumlah stok = berat terbaca sensor dibagi berat per satuan.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
 </div>
-<div class="toast" id="toast" role="status"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const P=[["RM-001","Kampas Rem Depan","Rem","A1",120,24,10,24,45000],["RM-002","Kampas Rem Belakang","Rem","A2",110,6,10,7,40000],["RM-003","Kabel Rem","Rem","A3",85,18,8,18,25000],
@@ -103,76 +151,77 @@ const P=[["RM-001","Kampas Rem Depan","Rem","A1",120,24,10,24,45000],["RM-002","
 ["KL-004","Sekring (isi 10)","Kelistrikan","C4",30,35,15,35,15000],["RR-001","Rantai Motor","Rantai & Roda","D1",700,14,6,14,160000],["RR-002","Gir Set","Rantai & Roda","D2",600,8,4,9,220000],
 ["RR-003","Ban Dalam","Rantai & Roda","D3",350,26,10,26,40000],["RR-004","Ban Luar","Rantai & Roda","D4",2500,10,5,10,190000],["BD-001","Spion (sepasang)","Body","E1",320,12,6,12,60000],
 ["BD-002","Handgrip (sepasang)","Body","E2",280,15,6,15,35000],["BD-003","Lampu Sein","Body","E3",45,20,10,20,25000]];
-const CATS=["Rem","Mesin","Kelistrikan","Rantai & Roda","Body"];
 const HIST=[355000,108000,270000,1214000,255000,475000,510000,710000,219000,545000,200000,405000,555000,370000];
-const BASE_ORD=59, BASE_REV=6191000;
+const BASE_ORD=59, BASE_REV=6191000, ICON={Aman:"✓",Menipis:"!",Habis:"✕"};
 let W,SYS,orders,rev,today,sel,lit,logs,timer;
 const $=id=>document.getElementById(id);
 const rp=n=>"Rp "+n.toLocaleString("id-ID");
 const units=i=>Math.max(0,Math.round(W[i]/P[i][4]));
 const status=i=>{const u=units(i);return u===0?"Habis":(u<=P[i][6]?"Menipis":"Aman")};
-function init(){
-  W=P.map(p=>p[5]*p[4]); SYS=P.map(p=>p[7]); orders=0; rev=0; today=0; sel=3; lit=-1; logs=[];
-  addLog("Simulasi dimulai. Semua sensor terhubung.");
-  render();
-}
-function addLog(t){const d=new Date();logs.unshift({t:d.toLocaleTimeString("id-ID"),m:t});logs=logs.slice(0,30);}
-function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),2200);}
+const badge=i=>`<span class="badge ${status(i)}"><span aria-hidden="true">${ICON[status(i)]}</span>${status(i)}</span>`;
+const SV={box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>',
+ warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>',
+ ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>'};
+function init(){W=P.map(p=>p[5]*p[4]);SYS=P.map(p=>p[7]);orders=0;rev=0;today=0;sel=3;lit=-1;logs=[];addLog("Simulasi dimulai. Semua sensor terhubung.");render();}
+function addLog(t){logs.unshift({t:new Date().toLocaleTimeString("id-ID"),m:t});logs=logs.slice(0,40);}
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),2600);}
 function order(i,q,ch){
-  const have=units(i);
-  if(have<q){toast("Stok "+P[i][1]+" tidak cukup ("+have+" unit). Pesanan ditolak.");addLog("Pesanan "+P[i][1]+" x"+q+" ditolak: stok kurang");render();return false;}
-  W[i]-=q*P[i][4]; orders++; rev+=q*P[i][8]; today+=q*P[i][8];
-  lit=i; setTimeout(()=>{if(lit===i){lit=-1;render();}},2500);
-  addLog("Pesanan "+(ch||"Website")+": "+P[i][1]+" x"+q+". Lampu rak "+P[i][3]+" menyala, sensor berat -"+(q*P[i][4])+" g");
-  render(); return true;
+  if(units(i)<q){toast("Stok "+P[i][1]+" tidak cukup ("+units(i)+" unit). Pesanan ditolak.");addLog("Pesanan "+P[i][1]+" x"+q+" ditolak: stok kurang");render();return false;}
+  W[i]-=q*P[i][4];orders++;rev+=q*P[i][8];today+=q*P[i][8];lit=i;setTimeout(()=>{if(lit===i){lit=-1;render();}},2500);
+  addLog("Pesanan "+(ch||"Website")+": "+P[i][1]+" x"+q+". Lampu rak "+P[i][3]+" menyala, sensor berat -"+(q*P[i][4])+" g");render();return true;
 }
-function restock(i,q){
-  W[i]+=q*P[i][4]; addLog("Barang masuk (scan RFID): "+P[i][1]+" +"+q+" unit di rak "+P[i][3]+", berat +"+(q*P[i][4])+" g"); render();
+function restock(i,q){W[i]+=q*P[i][4];addLog("Barang masuk (scan RFID): "+P[i][1]+" +"+q+" unit di rak "+P[i][3]+", berat +"+(q*P[i][4])+" g");render();}
+function render(){dash();sim();}
+function dash(){
+  const idx=P.map((_,i)=>i), tot=idx.reduce((s,i)=>s+units(i),0), low=idx.filter(i=>status(i)!=="Aman");
+  const same=idx.filter(i=>units(i)===SYS[i]).length, acc=Math.round(same/P.length*100);
+  $("rev").textContent=rp(BASE_REV+rev); $("revs").textContent=(BASE_ORD+orders)+" pesanan, "+P.length+" jenis part";
+  $("kpis").innerHTML=
+   `<div class="ac lav"><div class="t">Total Unit di Gudang</div><div class="v">${tot.toLocaleString("id-ID")} unit</div><div class="s">${P.length} jenis part</div><div class="f"><div class="ic">${SV.box}</div><span class="d">dari sensor berat</span></div></div>
+    <div class="ac mint"><div class="t">Perlu Restock</div><div class="v">${low.length} jenis</div><div class="s">dari ${P.length} jenis part</div><div class="f"><div class="ic">${SV.warn}</div><span class="d">stok sama atau di bawah minimum</span></div></div>
+    <div class="ac cream"><div class="t">Akurasi Stok</div><div class="v">${acc}%</div><div class="s">${same} dari ${P.length} jenis sesuai</div><div class="f"><div class="ic">${SV.ok}</div><span class="d">sensor = catatan sistem</span></div></div>`;
+  $("tb").innerHTML=idx.map(i=>`<tr><td><div class="pn"><i aria-hidden="true">${P[i][0].slice(0,2)}</i><div><b>${P[i][1]}</b><small>${P[i][0]}, ${P[i][2]}</small></div></div></td><td>${P[i][3]}</td><td class="num"><b>${units(i)}</b></td><td class="num">${P[i][6]}</td><td>${badge(i)}</td><td class="num">${rp(P[i][8])}</td></tr>`).join("");
+  $("cnt").textContent=low.length;
+  $("alerts").innerHTML=low.length?low.map(i=>`<li><div>${P[i][1]}<small>Rak ${P[i][3]}, stok ${units(i)} dari minimum ${P[i][6]}</small></div>${badge(i)}</li>`).join(""):`<li class="empty">Semua stok aman.</li>`;
+  chart();
 }
-function render(){
-  const tot=P.reduce((s,_,i)=>s+units(i),0), low=P.filter((_,i)=>status(i)!=="Aman").length;
-  const acc=Math.round(P.filter((_,i)=>units(i)===SYS[i]).length/P.length*100);
-  const K=[["Jenis Barang",P.length,"jenis part di rak pintar"],["Total Unit di Gudang",tot.toLocaleString("id-ID"),"dihitung dari sensor berat"],["Perlu Restock",low,"stok sama atau di bawah minimum"],
-   ["Pesanan 14 Hari",BASE_ORD+orders,"semua kanal penjualan"],["Omzet 14 Hari",rp(BASE_REV+rev),"total nilai pesanan"],["Akurasi Stok",acc+"%","sensor sama dengan catatan sistem"]];
-  $("kpis").innerHTML=K.map(k=>`<div class="kpi"><b>${k[0]}</b><strong>${k[1]}</strong><small>${k[2]}</small></div>`).join("");
-  $("rack").innerHTML=P.map((p,i)=>`<button class="tile ${i===sel?"sel":""} ${i===lit?"lit":""}" data-i="${i}" aria-label="Rak ${p[3]} ${p[1]}, ${units(i)} unit, ${status(i)}">
-    <div class="r"><span>Rak ${p[3]}</span><span class="led"></span></div><div class="n">${p[1]}</div>
-    <div class="u">${units(i)}</div><span class="badge ${status(i)}">${status(i)}</span></button>`).join("");
-  const p=P[sel], max=Math.max(p[5],p[6]*2,5)*2*p[4];
-  $("sim").innerHTML=`<div><b>${p[1]}</b> <small>(${p[0]}, rak ${p[3]})</small></div>
-   <div class="stat"><div><b>${W[sel]}</b><small>berat sensor (g)</small></div><div><b>${units(sel)}</b><small>unit (min ${p[6]})</small></div><div><b><span class="badge ${status(sel)}">${status(sel)}</span></b><small>status</small></div></div>
-   <label for="wt"><small>Ubah berat terbaca sensor (g), per satuan ${p[4]} g</small></label>
-   <input type="range" id="wt" min="0" max="${max}" step="1" value="${Math.min(W[sel],max)}">
-   <div class="row"><button class="b" data-a="o1">Pesan 1 unit</button><button class="b" data-a="o3">Pesan 3 unit</button><button class="b alt" data-a="r5">Barang masuk +5</button></div>
-   <small>Catatan sistem: ${SYS[sel]} unit. Harga: ${rp(p[8])}</small>`;
-  $("wt").oninput=e=>{W[sel]=+e.target.value;addLog("Sensor "+p[3]+" membaca "+W[sel]+" g ("+units(sel)+" unit)");render();$("wt").focus();};
-  line(); bars(); alerts();
-  $("log").innerHTML=logs.map(l=>`<li><time>${l.t}</time>${l.m}</li>`).join("");
-}
-function line(){
-  const d=HIST.concat([today]), w=600,h=250,l=56,r=10,t=14,b=30, mx=Math.max(...d,1)*1.1;
-  const x=i=>l+i*(w-l-r)/(d.length-1), y=v=>h-b-v/mx*(h-t-b);
-  let s=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Grafik omzet harian">`;
-  for(let k=0;k<=4;k++){const v=mx*k/4,yy=y(v);s+=`<line x1="${l}" x2="${w-r}" y1="${yy}" y2="${yy}" stroke="#8aa" stroke-opacity=".3"/><text class="ax" x="${l-6}" y="${yy+4}" text-anchor="end">${Math.round(v/1000)}rb</text>`;}
-  s+=`<polyline fill="none" stroke="#1f6f78" stroke-width="3" points="${d.map((v,i)=>x(i)+","+y(v)).join(" ")}"/>`;
-  d.forEach((v,i)=>{s+=`<circle cx="${x(i)}" cy="${y(v)}" r="${i===d.length-1?6:4}" fill="${i===d.length-1?"#d98e00":"#1f6f78"}"><title>${i===d.length-1?"Hari ini (simulasi)":"Hari "+(i+1)}: ${rp(v)}</title></circle>`;if(i%2===0||i===d.length-1)s+=`<text class="ax" x="${x(i)}" y="${h-10}" text-anchor="middle">${i===d.length-1?"Hari ini":i+1}</text>`;});
+function chart(){
+  const d=HIST.concat([today]), w=640,h=220,l=12,r=12,t=44,b=28, mx=Math.max(...d,1)*1.1, mi=d.indexOf(Math.max(...d));
+  const x=i=>l+i*(w-l-r)/(d.length-1), y=v=>h-b-v/mx*(h-t-b), pts=d.map((v,i)=>x(i)+","+y(v));
+  const cap="Grafik garis omzet harian 14 hari ditambah hari ini. Omzet tertinggi pada hari ke-"+(mi+1)+" sebesar "+rp(d[mi])+". Hari ini (simulasi): "+rp(today)+".";
+  let s=`<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${cap}"><defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82d4" stop-opacity=".35"/><stop offset="1" stop-color="#3b82d4" stop-opacity="0"/></linearGradient></defs>`;
+  s+=`<path d="M${x(0)},${h-b} L${pts.join(" L")} L${x(d.length-1)},${h-b}Z" fill="url(#ar)"/><polyline fill="none" stroke="#3b82d4" stroke-width="3" stroke-linejoin="round" points="${pts.join(" ")}"/>`;
+  d.forEach((v,i)=>{const L=i===d.length-1;s+=`<circle cx="${x(i)}" cy="${y(v)}" r="${i===mi||L?6:3.5}" fill="${i===mi?"#3b82d4":"#fff"}" stroke="#3b82d4" stroke-width="2"><title>${L?"Hari ini (simulasi)":"Hari ke-"+(i+1)}: ${rp(v)}</title></circle>`;
+    if(i%2===0||L)s+=`<text class="ax" x="${x(i)}" y="${h-8}" text-anchor="middle">${L?"Hari ini":i+1}</text>`;});
+  const tx=Math.min(Math.max(x(mi),44),w-44), lab=rp(d[mi]);
+  s+=`<rect x="${tx-52}" y="${y(d[mi])-38}" width="104" height="24" rx="12" fill="#151515"/><text class="tip" x="${tx}" y="${y(d[mi])-22}" text-anchor="middle">${lab}</text>`;
   $("c1").innerHTML=s+"</svg>";
 }
-function bars(){
-  const v=CATS.map(c=>P.reduce((s,p,i)=>s+(p[2]===c?units(i):0),0)), w=600,h=250,l=40,b=34,t=18, mx=Math.max(...v,1)*1.15, bw=(w-l-10)/v.length;
-  let s=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Grafik stok per kategori">`;
-  for(let k=0;k<=4;k++){const val=mx*k/4,yy=h-b-val/mx*(h-t-b);s+=`<line x1="${l}" x2="${w-10}" y1="${yy}" y2="${yy}" stroke="#8aa" stroke-opacity=".3"/><text class="ax" x="${l-6}" y="${yy+4}" text-anchor="end">${Math.round(val)}</text>`;}
-  v.forEach((n,i)=>{const bh=n/mx*(h-t-b),x=l+i*bw+bw*.2;s+=`<rect x="${x}" y="${h-b-bh}" width="${bw*.6}" height="${bh}" rx="4" fill="#2e8b7a"/><text class="ax" x="${x+bw*.3}" y="${h-b-bh-5}" text-anchor="middle" style="font-weight:700">${n}</text><text class="ax" x="${x+bw*.3}" y="${h-12}" text-anchor="middle">${CATS[i]}</text>`;});
-  $("c2").innerHTML=s+"</svg>";
+function sim(){
+  $("rack").innerHTML=P.map((p,i)=>`<button class="tile ${i===lit?"lit":""}" data-i="${i}" aria-pressed="${i===sel}" aria-label="Rak ${p[3]}, ${p[1]}, ${units(i)} unit, ${status(i)}"><div class="r"><span>Rak ${p[3]}</span><span class="led" aria-hidden="true"></span></div><div class="n">${p[1]}</div><div class="u">${units(i)}</div>${badge(i)}</button>`).join("");
+  const p=P[sel], max=Math.max(p[5],p[6]*2,5)*2*p[4];
+  $("sim").innerHTML=`<div><b>${p[1]}</b> <span class="hint">(${p[0]}, rak ${p[3]})</span></div>
+   <div class="stat"><div><b>${W[sel]}</b><small>berat sensor (g)</small></div><div><b>${units(sel)}</b><small>unit, minimum ${p[6]}</small></div><div><b>${badge(sel)}</b><small>status</small></div></div>
+   <label for="wt" class="hint">Ubah berat terbaca sensor (g). Berat per satuan ${p[4]} g.</label>
+   <input type="range" id="wt" min="0" max="${max}" step="1" value="${Math.min(W[sel],max)}" aria-valuetext="${W[sel]} gram, ${units(sel)} unit">
+   <div class="row"><button class="b" data-a="o1">Pesan 1 unit</button><button class="b" data-a="o3">Pesan 3 unit</button><button class="b alt" data-a="r5">Barang masuk +5</button></div>
+   <p class="hint" style="margin:0">Catatan sistem: ${SYS[sel]} unit. Harga: ${rp(p[8])}</p>`;
+  $("wt").oninput=e=>{W[sel]=+e.target.value;addLog("Sensor "+p[3]+" membaca "+W[sel]+" g ("+units(sel)+" unit)");render();$("wt").focus();};
+  $("log").innerHTML=logs.map(l=>`<li><time>${l.t}</time>${l.m}</li>`).join("");
 }
-function alerts(){
-  const a=P.map((p,i)=>i).filter(i=>status(i)!=="Aman");
-  $("alerts").innerHTML=a.length?`<table><tr><th>Nama Part</th><th>Rak</th><th>Stok</th><th>Min</th><th>Status</th></tr>`+a.map(i=>`<tr><td>${P[i][1]}</td><td>${P[i][3]}</td><td>${units(i)}</td><td>${P[i][6]}</td><td><span class="badge ${status(i)}">${status(i)}</span></td></tr>`).join("")+"</table>":"<p>Semua stok aman.</p>";
+let first=true;
+function route(){
+  const v=location.hash==="#simulasi"?"simulasi":"dashboard";
+  ["dashboard","simulasi"].forEach(n=>{const on=n===v;$("v-"+n).classList.toggle("on",on);if(on)$("n-"+n).setAttribute("aria-current","page");else $("n-"+n).removeAttribute("aria-current");});
+  document.title=(v==="simulasi"?"Simulasi Gudang Pintar IoT":"Dashboard Admin")+" | SparePart Hub";
+  if(!first)$("h-"+v).focus({preventScroll:true});
+  first=false;
 }
+addEventListener("hashchange",route);
 document.addEventListener("click",e=>{
-  const t=e.target.closest(".tile"); if(t){sel=+t.dataset.i;render();return;}
-  const a=e.target.dataset&&e.target.dataset.a; if(!a)return;
-  if(a==="o1")order(sel,1); if(a==="o3")order(sel,3); if(a==="r5")restock(sel,5);
+  const t=e.target.closest(".tile");if(t){sel=+t.dataset.i;render();return;}
+  const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+  if(a==="o1")order(sel,1);if(a==="o3")order(sel,3);if(a==="r5")restock(sel,5);
 });
 $("sync").onclick=()=>{SYS=P.map((_,i)=>units(i));addLog("Catatan sistem disinkronkan dengan hitungan sensor");toast("Catatan sistem disamakan dengan sensor");render();};
 $("reset").onclick=()=>{stopAuto();init();toast("Simulasi direset");};
@@ -180,13 +229,10 @@ function stopAuto(){clearInterval(timer);timer=null;$("auto").textContent="Mulai
 $("auto").onclick=()=>{
   if(timer){stopAuto();return;}
   $("auto").textContent="Hentikan pesanan otomatis";$("auto").classList.add("on");$("auto").setAttribute("aria-pressed","true");
-  timer=setInterval(()=>{
-    const i=Math.floor(Math.random()*P.length), chs=["Website","Marketplace","Bengkel Mitra"], ch=chs[Math.floor(Math.random()*3)];
-    if(Math.random()<.15)restock(i,3+Math.floor(Math.random()*5));
-    else order(i,ch==="Bengkel Mitra"&&P[i][4]<300?3:1,ch);
-  },2200);
+  timer=setInterval(()=>{const i=Math.floor(Math.random()*P.length),ch=["Website","Marketplace","Bengkel Mitra"][Math.floor(Math.random()*3)];
+    if(Math.random()<.15)restock(i,3+Math.floor(Math.random()*5));else order(i,ch==="Bengkel Mitra"&&P[i][4]<300?3:1,ch);},2200);
 };
-init();
+route();init();
 </script>
 </body>
 </html>
