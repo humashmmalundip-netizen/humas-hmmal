@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VocaLens: Simulasi dan Implementasi Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fa;--ink:#0e2a47;--mut:#51657d;--card:#fff;--line:#d3dde9;--acc:#e8561f;--acc2:#0e7c86;--code:#0e2a47;--codeink:#e4edf7;--lens:#06161f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1624;--ink:#e6eef8;--mut:#9db0c6;--card:#122238;--line:#27405e;--acc:#ff7a45;--acc2:#3cc3cf;--code:#050d17;--codeink:#e4edf7}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Lexend,system-ui,sans-serif;line-height:1.65;font-size:16px}
+header{padding:48px 20px 28px;max-width:980px;margin:0 auto}
+h1{font-size:clamp(2.4rem,8vw,4.2rem);margin:0;letter-spacing:-.03em;line-height:1}
+h1 b{color:var(--acc)}
+.sub{color:var(--mut);max-width:62ch;margin:14px 0 0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav div{max-width:980px;margin:0 auto;display:flex;gap:6px;padding:8px 20px;overflow-x:auto}
+nav a{white-space:nowrap;color:var(--ink);text-decoration:none;padding:6px 14px;border-radius:99px;font-size:.9rem;font-weight:500}
+nav a:hover,nav a:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+main{max-width:980px;margin:0 auto;padding:0 20px 60px}
+section{padding-top:44px}
+h2{font-size:1.7rem;margin:0 0 6px;letter-spacing:-.02em}
+h3{font-size:1.1rem;margin:28px 0 8px}
+p{max-width:70ch}
+.lead{color:var(--mut)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+@media(max-width:760px){.sim{grid-template-columns:1fr}}
+.gest{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gest button{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 4px;cursor:pointer;font-size:.8rem}
+.gest button span{display:block;font-size:1.8rem;line-height:1.2}
+.gest button:hover{border-color:var(--acc)}
+.gest button[aria-pressed=true]{border-color:var(--acc);background:var(--acc);color:#fff}
+.gest button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+label{display:flex;justify-content:space-between;font-size:.85rem;color:var(--mut);margin-top:14px}
+label output{color:var(--ink);font-weight:500}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.hint{font-size:.8rem;color:var(--mut);margin:6px 0 0}
+.flow{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.flow i{font-style:normal;font-size:.75rem;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mut);transition:.2s}
+.flow i.on{background:var(--acc2);border-color:var(--acc2);color:#fff}
+.glass{background:var(--lens);border-radius:14px;min-height:170px;padding:18px;color:#7ff3ff;display:flex;flex-direction:column;justify-content:space-between;border:2px solid #1c3a4a}
+.glass small{color:#7aa9b5}
+.glass .t{font-size:1.5rem;font-weight:500;line-height:1.3;min-height:2.6em}
+.bar{height:6px;background:#17323f;border-radius:9px;overflow:hidden}
+.bar u{display:block;height:100%;width:0;background:#7ff3ff;transition:width .4s}
+.btn{font:inherit;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:500}
+.log{font-size:.82rem;color:var(--mut);margin-top:12px;min-height:3em}
+.mocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:16px}
+.cap{font-size:.82rem;color:var(--mut);margin-top:8px}
+.scr{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.scr .hd{background:var(--ink);color:var(--bg);font-size:.75rem;padding:6px 12px;display:flex;justify-content:space-between}
+.scr .bd{padding:14px;font-size:.85rem;display:grid;gap:8px}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.72rem;background:var(--acc2);color:#fff}
+.chip.o{background:var(--acc)}
+.row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tw{overflow-x:auto}
+pre{background:var(--code);color:var(--codeink);border-radius:12px;padding:16px;overflow-x:auto;font:.78rem/1.55 ui-monospace,Menlo,Consolas,monospace;margin:10px 0}
+details{margin:10px 0}
+summary{cursor:pointer;font-weight:500}
+ol.w{padding-left:20px;max-width:70ch}
+footer{max-width:980px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:.82rem}
+</style>
+</head>
+<body>
+<header>
+<h1>Voca<b>Lens</b></h1>
+<p class="sub">Kacamata pintar yang menerjemahkan bahasa isyarat menjadi teks dan suara secara real-time. Halaman ini membantu rekan kerja, atasan, dan relawan memahami cara berkomunikasi dengan teman Tuli memakai prototype VocaLens.</p>
+</header>
+<nav><div><a href="#simulasi">1. Simulasi penggunaan</a><a href="#tampilan">2. Rancangan tampilan</a><a href="#program">3. Implementasi program</a></div></nav>
+<main>
+
+<section id="simulasi">
+<h2>1. Simulasi Penggunaan Prototype</h2>
+<p class="lead">Skenario: Dina (Tuli) bekerja di kantor dan memakai VocaLens. Anda, rekan kerjanya, tidak memahami bahasa isyarat. Pilih gerakan Dina, atur kondisi ruangan, lalu lihat apa yang tampil di lensa dan apa yang terdengar dari speaker.</p>
+
+<div class="sim">
+<div class="panel">
+<strong>Langkah 1. Dina membuat gerakan isyarat</strong>
+<div class="gest" id="gest" style="margin-top:10px"></div>
+<strong style="display:block;margin-top:20px">Langkah 2. Atur kondisi ruangan</strong>
+<label for="lux">Cahaya <output id="luxo"></output></label>
+<input id="lux" type="range" min="10" max="1200" value="400">
+<label for="dist">Jarak tangan ke kamera <output id="disto"></output></label>
+<input id="dist" type="range" min="10" max="80" value="30">
+<label for="amb">Kebisingan ruangan <output id="ambo"></output></label>
+<input id="amb" type="range" min="20" max="90" value="45">
+<p class="hint">Rentang ideal dari hasil uji poster: cahaya 151–600 lux, jarak sekitar 30 cm.</p>
+</div>
+
+<div class="panel">
+<strong>Langkah 3. Hasil terjemahan</strong>
+<div class="flow" id="flow" style="margin-top:10px"><i>Kamera</i><i>Pengenalan AI</i><i>Teks di lensa</i><i>Suara speaker</i></div>
+<div class="glass" aria-live="polite">
+<small id="gstat">VocaLens siap. Menunggu gerakan.</small>
+<div class="t" id="gtxt"></div>
+<div><small id="gconf">Keyakinan AI: 0%</small><div class="bar"><u id="gbar"></u></div></div>
+</div>
+<div class="log" id="log"></div>
+<button class="btn" id="mute" type="button">Suara: aktif</button>
+</div>
+</div>
+
+<h3>Cara berinteraksi dengan pengguna VocaLens</h3>
+<ol class="w">
+<li>Berdirilah menghadap Dina pada jarak sekitar satu lengan, dan hindari posisi membelakangi cahaya.</li>
+<li>Beri Dina waktu menyelesaikan gerakan. Teks muncul di lensa dan suara menyusul beberapa saat kemudian.</li>
+<li>Bila VocaLens menampilkan "Gerakan kurang jelas", minta Dina mengulang. Jangan menebak maksudnya.</li>
+<li>Bicaralah dengan jelas sambil menatap wajah Dina. Ekspresi wajah ikut membawa makna dalam bahasa isyarat.</li>
+</ol>
+<p class="hint">Catatan: simulasi ini memakai gerakan yang dipilih manual dan nilai keyakinan hasil perhitungan sederhana. Pengenalan isyarat sungguhan hanya terjadi pada perangkat dan program di bagian 3.</p>
+</section>
+
+<section id="tampilan">
+<h2>2. Rancangan Tampilan Sistem</h2>
+<p class="lead">Sistem punya tiga tampilan: lensa transparan yang dilihat pengguna Tuli, dasbor server di laptop/PC, dan panduan singkat untuk rekan kerja.</p>
+<div class="mocks">
+<div>
+<div class="scr"><div class="hd"><span>Lensa transparan</span><span>OLED 0.96"</span></div>
+<div class="bd" style="background:var(--lens);color:#7ff3ff">
+<div style="display:flex;justify-content:space-between;font-size:.7rem"><span>● Terhubung</span><span>Baterai 82%</span></div>
+<div style="font-size:1.2rem;min-height:3.6em">Selamat pagi, saya butuh bantuan.</div>
+<div style="display:flex;justify-content:space-between;font-size:.7rem"><span>Keyakinan 94%</span><span>🔊 Suara</span></div>
+</div></div>
+<p class="cap">Teks besar kontras tinggi, maksimal dua baris, status koneksi di tepi atas.</p>
+</div>
+
+<div>
+<div class="scr"><div class="hd"><span>Dasbor server</span><span>laptop/PC</span></div>
+<div class="bd">
+<div class="row"><span>ESP32-CAM</span><span class="chip">Online</span></div>
+<div class="row"><span>Model AI</span><span class="chip">Siap</span></div>
+<div class="row"><span>Terakhir dikenali</span><span>"Terima kasih"</span></div>
+<div class="row"><span>Rata-rata keyakinan</span><span>92%</span></div>
+<div class="row"><span>Kualitas lingkungan</span><span class="chip o">Cahaya redup</span></div>
+</div></div>
+<p class="cap">Dipakai pengelola institusi untuk memantau perangkat dan kualitas lingkungan.</p>
+</div>
+
+<div>
+<div class="scr"><div class="hd"><span>Panduan rekan kerja</span><span>kartu / QR</span></div>
+<div class="bd">
+<div><strong>Berbicara dengan Dina</strong></div>
+<div class="row"><span>1. Hadap Dina, jarak 1 lengan</span></div>
+<div class="row"><span>2. Tunggu teks &amp; suara selesai</span></div>
+<div class="row"><span>3. Jika "kurang jelas", minta ulang</span></div>
+<div><span class="chip">Pindai QR untuk video prototype</span></div>
+</div></div>
+<p class="cap">Dicetak atau ditempel di meja kerja, ruang kelas, dan loket layanan.</p>
+</div>
+</div>
+
+<h3>Alur pengguna</h3>
+<div class="tw"><table>
+<tr><th>Tahap</th><th>Pengguna Tuli</th><th>Rekan kerja</th><th>Sistem</th></tr>
+<tr><td>Mulai</td><td>Memakai kacamata, menyalakan daya</td><td>Membaca kartu panduan</td><td>ESP32-CAM terhubung ke server</td></tr>
+<tr><td>Berkomunikasi</td><td>Membuat isyarat di depan kamera</td><td>Membaca teks dan mendengar suara</td><td>Deteksi tangan, klasifikasi, tampil dan bunyi</td></tr>
+<tr><td>Gagal dikenali</td><td>Mengulang gerakan</td><td>Menunggu, tidak menebak</td><td>Menampilkan "Gerakan kurang jelas"</td></tr>
+</table></div>
+</section>
+
+<section id="program">
+<h2>3. Implementasi Program</h2>
+<p class="lead">Mengikuti alur poster: tangkap pola tangan, gabungkan data, latih model, uji model, lalu jalankan laptop/PC sebagai server. Perangkat hanya mengirim gambar dan menerima hasil.</p>
+
+<h3>Komponen dan fungsi</h3>
+<div class="tw"><table>
+<tr><th>Komponen</th><th>Fungsi</th></tr>
+<tr><td>ESP32-CAM</td><td>Menangkap gambar gerakan tangan dan mengirimnya lewat Wi-Fi</td></tr>
+<tr><td>Layar / lensa transparan</td><td>Menampilkan teks hasil terjemahan</td></tr>
+<tr><td>DFPlayer + speaker</td><td>Memutar suara frasa dari kartu SD (satu berkas MP3 per frasa)</td></tr>
+<tr><td>MAX9814</td><td>Mikrofon untuk mengukur kebisingan agar volume menyesuaikan</td></tr>
+<tr><td>Laptop/PC</td><td>Server: deteksi tangan, klasifikasi isyarat, mengirim hasil</td></tr>
+<tr><td>Rangka PLA+</td><td>Cetak 3D kacamata dan wadah elektronik</td></tr>
+</table></div>
+
+</section>
+</main>
+<footer>Rancangan berdasarkan poster dan slide VocaLens (Universitas Diponegoro, Sekolah Vokasi). Halaman ini adalah simulasi dan kerangka kode, bukan produk jadi.</footer>
+
+<script>
+(function(){
+var G=[["👋","Selamat pagi","Halo, selamat pagi."],["🙏","Terima kasih","Terima kasih banyak."],["🤝","Tolong","Tolong bantu saya."],["🆘","Bantuan","Saya butuh bantuan."],["❓","Ulangi","Bisa diulang?"],["👍","Mengerti","Saya mengerti."]];
+var $=function(i){return document.getElementById(i)},muted=false,sel=null,tm=[];
+var box=$("gest");
+G.forEach(function(g,i){var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed","false");b.innerHTML="<span>"+g[0]+"</span>"+g[1];b.onclick=function(){sel=i;[].forEach.call(box.children,function(c,j){c.setAttribute("aria-pressed",j===i)});run()};box.appendChild(b)});
+function vals(){return{lux:+$("lux").value,d:+$("dist").value,a:+$("amb").value}}
+function showVals(){var v=vals();$("luxo").textContent=v.lux+" lux";$("disto").textContent=v.d+" cm";$("ambo").textContent=v.a+" dB"}
+function conf(v){var c=97;
+if(v.lux<150)c-=(150-v.lux)*.35;if(v.lux>600)c-=(v.lux-600)*.08;
+var dd=Math.abs(v.d-30);if(dd>12)c-=(dd-12)*1.1;
+return Math.max(5,Math.min(98,Math.round(c)))}
+function flow(n){[].forEach.call($("flow").children,function(e,i){e.className=i<n?"on":""})}
+function clr(){tm.forEach(clearTimeout);tm=[]}
+function run(){clr();if(sel===null)return;var v=vals(),c=conf(v),g=G[sel];
+$("gtxt").textContent="";$("gbar").style.width="0";$("gconf").textContent="Keyakinan AI: 0%";$("log").textContent="";flow(0);
+$("gstat").textContent="Kamera menangkap gerakan...";
+tm.push(setTimeout(function(){flow(1)},100));
+tm.push(setTimeout(function(){flow(2);$("gstat").textContent="AI mengenali pola tangan...";$("gbar").style.width=c+"%";$("gconf").textContent="Keyakinan AI: "+c+"%"},700));
+tm.push(setTimeout(function(){
+if(c<70){flow(2);$("gstat").textContent="Tidak dikenali";$("gtxt").textContent="Gerakan kurang jelas. Mohon ulangi.";
+$("log").textContent=(v.lux<150?"Ruangan terlalu gelap. ":v.lux>600?"Cahaya terlalu terang. ":"")+(Math.abs(v.d-30)>12?"Jarak tangan kurang pas, dekati 30 cm. ":"")+"Suara tidak diputar karena keyakinan di bawah 70%.";return}
+flow(3);$("gstat").textContent="Terjemahan";$("gtxt").textContent=g[2];
+var vol=Math.round(10+(v.a-20)/70*20);
+$("log").textContent="Speaker memutar suara dengan volume "+vol+"/30 menyesuaikan kebisingan "+v.a+" dB.";
+if(!muted&&window.speechSynthesis){try{var u=new SpeechSynthesisUtterance(g[2]);u.lang="id-ID";u.volume=vol/30;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+flow(4)},1500))}
+["lux","dist","amb"].forEach(function(i){$(i).oninput=function(){showVals();if(sel!==null)run()}});
+$("mute").onclick=function(){muted=!muted;this.textContent="Suara: "+(muted?"mati":"aktif")};
+showVals();
+})();
+</script>
+</body>
+</html>
