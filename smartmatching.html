@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Matching — Koneksi Kerja Inklusif & Setara</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans, Caveat (Script Accent), & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            script: ['"Caveat"', 'cursive'],
+          },
+          colors: {
+            brand: {
+              navy: '#1A3579',
+              navyHover: '#13275B',
+              teal: '#0D9488',
+              tealLight: '#F0FDFA',
+              cream: '#F7F3EA',
+              espresso: '#2D1E17',
+              bg: '#F7F3EA',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Pengaturan Dasar & Skala Teks Dinamis untuk Aksesibilitas (Lebih ringkas di mobile) */
+    :root {
+      --font-scale: 0.92;
+    }
+
+    @media (min-width: 640px) {
+      :root {
+        --font-scale: 1;
+      }
+    }
+
+    html {
+      font-size: calc(15px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #F7F3EA;
+      color: #2D1E17;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Indikator Fokus Keyboard yang Jelas (WCAG 2.1 AA) */
+    *:focus-visible {
+      outline: 3px solid #0D9488 !important;
+      outline-offset: 3px !important;
+    }
+
+    /* Mode Kontras Tinggi (WCAG AAA - Hitam & Kuning Emas) */
+    body.high-contrast {
+      background-color: #000000 !important;
+      color: #FFFFFF !important;
+    }
+
+    body.high-contrast header,
+    body.high-contrast .hc-card,
+    body.high-contrast .hc-modal {
+      background-color: #0A0A0A !important;
+      color: #FFFFFF !important;
+      border-color: #FFD700 !important;
+      border-width: 2px !important;
+    }
+
+    body.high-contrast .hc-muted {
+      color: #E2E8F0 !important;
+    }
+
+    body.high-contrast .hc-input {
+      background-color: #000000 !important;
+      color: #FFD700 !important;
+      border: 2px solid #FFD700 !important;
+    }
+
+    body.high-contrast .hc-btn-primary {
+      background-color: #FFD700 !important;
+      color: #000000 !important;
+      border: 2px solid #FFD700 !important;
+      font-weight: 800 !important;
+    }
+
+    body.high-contrast .hc-btn-secondary {
+      background-color: #000000 !important;
+      color: #FFD700 !important;
+      border: 2px solid #FFD700 !important;
+    }
+
+    body.high-contrast .hc-option-card {
+      background-color: #000000 !important;
+      border: 2px solid #FFFFFF !important;
+      color: #FFFFFF !important;
+    }
+
+    body.high-contrast .hc-option-card.selected {
+      background-color: #1A1A00 !important;
+      border: 3px solid #FFD700 !important;
+      color: #FFD700 !important;
+    }
+
+    body.high-contrast .hc-badge-ready {
+      background-color: #003322 !important;
+      color: #5EEAD4 !important;
+      border: 1px solid #5EEAD4 !important;
+    }
+
+    body.high-contrast .hc-badge-prep {
+      background-color: #332200 !important;
+      color: #FFD700 !important;
+      border: 1px solid #FFD700 !important;
+    }
+
+    /* Gaya Polaroid & Window Card Beranda */
+    .polaroid-card {
+      background: #FFFFFF;
+      padding: 8px 8px 22px 8px;
+      border-radius: 6px;
+      box-shadow: 0 12px 28px -6px rgba(45, 30, 23, 0.14), 0 4px 10px -2px rgba(45, 30, 23, 0.06);
+      border: 1px solid rgba(45, 30, 23, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .polaroid-card:hover {
+      transform: rotate(0deg) scale(1.03) !important;
+      z-index: 20;
+    }
+
+    /* Animasi Transisi Langkah */
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Skip Link untuk Screen Reader & Keyboard */
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 16px;
+      background: #1A3579;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      z-index: 100;
+      transition: top 0.2s;
+    }
+    .skip-link:focus {
+      top: 16px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- Tautan Lompat ke Konten Utama (Aksesibilitas Keyboard & Screen Reader) -->
+  <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
+
+  <!-- Live Region untuk Pengumuman Pembaca Layar -->
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- HEADER & NAVBAR KOMPAK (1 Baris Horizontal di Mobile + Hamburger Drawer) -->
+  <header class="bg-[#FAF7F0]/95 backdrop-blur-xs border-b border-stone-200/80 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3">
+      
+      <!-- Baris Utama: Logo Kiri & Menu Desktop / Hamburger Mobile di Kanan -->
+      <div class="flex items-center justify-between gap-2">
+        
+        <!-- Logo & Identitas Brand -->
+        <a href="#" onclick="showPage('home', event)" class="flex items-center gap-2.5 group rounded-xl p-0.5 min-w-0" aria-label="Beranda Smart Matching">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sky-100 border border-sky-600/20 flex items-center justify-center text-sky-700 shrink-0 group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M2 6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6z"/>
+            </svg>
+          </div>
+          <div class="truncate">
+            <span class="block text-base sm:text-lg font-extrabold tracking-tight text-[#2D1E17] uppercase leading-tight truncate">SMART MATCHING</span>
+            <span class="block text-[10px] sm:text-xs font-medium text-stone-500 hc-muted truncate">Koneksi Kerja Inklusif & Setara</span>
+          </div>
+        </a>
+
+        <!-- Navigasi Desktop (Tersembunyi di Mobile) -->
+        <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1 lg:gap-2">
+          <button type="button" id="nav-home-desktop" onclick="showPage('home')"
+            class="px-3.5 py-1.5 rounded-xl text-sm font-bold text-sky-800 bg-sky-100/80 transition-colors">
+            Beranda
+          </button>
+          <a href="#tentang-section" onclick="navigateToHomeAnchor('tentang-section', event)"
+            class="px-3 py-1.5 rounded-xl text-sm font-semibold text-stone-600 hover:text-[#2D1E17] hover:bg-stone-200/50 transition-colors">
+            Tentang Sistem
+          </a>
+          <a href="#tutorial-section" onclick="navigateToHomeAnchor('tutorial-section', event)"
+            class="px-3 py-1.5 rounded-xl text-sm font-semibold text-stone-600 hover:text-[#2D1E17] hover:bg-stone-200/50 transition-colors">
+            Tutorial
+          </a>
+          <button type="button" id="nav-sim-desktop" onclick="showPage('simulation')"
+            class="px-4 py-1.5 rounded-full text-sm font-bold text-white bg-brand-navy hover:bg-brand-navyHover transition-colors hc-btn-primary">
+            Mulai Simulasi
+          </button>
+        </nav>
+
+        <!-- Toolbar Aksesibilitas Ringkas Desktop -->
+        <div role="region" aria-label="Pengaturan Aksesibilitas Desktop" class="hidden lg:flex items-center gap-1.5 bg-white/90 hc-card border border-stone-200 px-2.5 py-1 rounded-full">
+          <div class="inline-flex items-center rounded-full border border-stone-300 bg-white hc-card overflow-hidden">
+            <button type="button" onclick="changeFontSize(-0.08)" class="px-2 py-1 text-xs font-bold hover:bg-stone-100" aria-label="Perkecil teks">A-</button>
+            <button type="button" onclick="resetFontSize()" class="px-2 py-1 text-xs font-extrabold border-x border-stone-200 hover:bg-stone-100" aria-label="Teks normal">A</button>
+            <button type="button" onclick="changeFontSize(0.08)" class="px-2 py-1 text-xs font-extrabold hover:bg-stone-100" aria-label="Perbesar teks">A+</button>
+          </div>
+          <button type="button" onclick="toggleHighContrast()" aria-pressed="false"
+            class="hc-contrast-btn hc-btn-secondary px-2.5 py-1 rounded-full border border-stone-300 bg-white text-xs font-semibold text-stone-800 hover:bg-stone-100">
+            Kontras
+          </button>
+          <button type="button" onclick="toggleReadPage()" aria-pressed="false"
+            class="hc-tts-btn hc-btn-secondary px-2.5 py-1 rounded-full border border-teal-600/30 bg-teal-50 text-xs font-semibold text-teal-900 hover:bg-teal-100">
+            <span class="tts-label-text">Suara</span>
+          </button>
+        </div>
+
+        <!-- Tombol Hamburger Mobile (Sejajar Horizontal di Kanan Brand) -->
+        <div class="flex items-center gap-1.5 md:hidden shrink-0">
+          <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-sidebar"
+            class="hc-btn-secondary inline-flex items-center justify-center w-10 h-10 rounded-xl border border-stone-300 bg-white text-[#2D1E17] hover:bg-stone-100 transition-colors"
+            aria-label="Buka Menu Navigasi dan Aksesibilitas">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- OVERLAY & SLIDE-OVER SIDEBAR MINIMALIS MOBILE (Gaya Referensi Ruang Pulih) -->
+  <div id="mobile-sidebar-backdrop" onclick="closeMobileMenu()"
+    class="hidden fixed inset-0 z-50 bg-[#2D1E17]/35 backdrop-blur-[1px] md:hidden transition-opacity" aria-hidden="true"></div>
+
+  <aside id="mobile-sidebar" aria-label="Menu Navigasi Samping"
+    class="hidden fixed top-0 right-0 bottom-0 z-50 w-[82%] max-w-[330px] bg-[#FAF7F0] hc-card border-l border-stone-200/90 shadow-2xl flex flex-col justify-between p-5 md:hidden overflow-y-auto">
+    
+    <!-- Bagian Atas Sidebar: Header "Menu" + Tombol Tutup + Daftar Item Ikon Garis -->
+    <div>
+      <div class="flex items-center justify-between mb-5">
+        <span class="text-base font-extrabold text-[#2D1E17] tracking-tight">Menu</span>
+        <button type="button" onclick="closeMobileMenu()" aria-label="Tutup Menu"
+          class="hc-btn-secondary w-9 h-9 rounded-xl border border-stone-200 bg-white hover:bg-stone-100 flex items-center justify-center text-[#2D1E17] transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Daftar Item Navigasi Vertikal Minimalis -->
+      <nav aria-label="Daftar Menu Mobile" class="space-y-1">
+        <button type="button" id="sb-nav-home" onclick="showPage('home'); closeMobileMenu();"
+          class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl bg-sky-100/80 text-[#2D1E17] font-bold text-sm transition-colors text-left">
+          <svg class="w-5 h-5 text-stone-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>Beranda</span>
+        </button>
+
+        <button type="button" id="sb-nav-seeker" onclick="startSimulationAs('seeker'); closeMobileMenu();"
+          class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl hover:bg-stone-200/50 text-[#2D1E17] font-semibold text-sm transition-colors text-left">
+          <svg class="w-5 h-5 text-stone-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+          </svg>
+          <span>Profil Pencari Kerja</span>
+        </button>
+
+        <button type="button" id="sb-nav-company" onclick="startSimulationAs('company'); closeMobileMenu();"
+          class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl hover:bg-stone-200/50 text-[#2D1E17] font-semibold text-sm transition-colors text-left">
+          <svg class="w-5 h-5 text-stone-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Perusahaan Mitra</span>
+        </button>
+
+        <a href="#tentang-section" onclick="navigateToHomeAnchor('tentang-section', event); closeMobileMenu();"
+          class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl hover:bg-stone-200/50 text-[#2D1E17] font-semibold text-sm transition-colors text-left">
+          <svg class="w-5 h-5 text-stone-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+          </svg>
+          <span>Tentang Sistem</span>
+        </a>
+
+        <a href="#tutorial-section" onclick="navigateToHomeAnchor('tutorial-section', event); closeMobileMenu();"
+          class="w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl hover:bg-stone-200/50 text-[#2D1E17] font-semibold text-sm transition-colors text-left">
+          <svg class="w-5 h-5 text-stone-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+          </svg>
+          <span>Panduan Pakai</span>
+        </a>
+
+        <!-- Sub-panel Ringkas Aksesibilitas (Teks, Kontras, Suara) -->
+        <div class="pt-3 mt-2 border-t border-stone-200/80 px-2">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-stone-500 hc-muted mb-2">Aksesibilitas Layar</p>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <div class="inline-flex items-center rounded-lg border border-stone-300 bg-white hc-card overflow-hidden">
+              <button type="button" onclick="changeFontSize(-0.08)" class="px-2.5 py-1 text-xs font-bold" aria-label="Perkecil teks">A-</button>
+              <button type="button" onclick="resetFontSize()" class="px-2.5 py-1 text-xs font-extrabold border-x border-stone-200" aria-label="Teks normal">A</button>
+              <button type="button" onclick="changeFontSize(0.08)" class="px-2.5 py-1 text-xs font-extrabold" aria-label="Perbesar teks">A+</button>
+            </div>
+            <button type="button" onclick="toggleHighContrast()" aria-pressed="false"
+              class="hc-contrast-btn hc-btn-secondary px-2.5 py-1 rounded-lg border border-stone-300 bg-white text-xs font-bold text-[#2D1E17]">
+              Kontras
+            </button>
+            <button type="button" onclick="toggleReadPage()" aria-pressed="false"
+              class="hc-tts-btn hc-btn-secondary px-2.5 py-1 rounded-lg border border-teal-600/30 bg-teal-50 text-xs font-bold text-teal-900">
+              <span class="tts-label-text">Suara</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Bagian Bawah Sidebar: 2 Tombol Kapsul Penuh (Biru Tua + Merah Lembut) -->
+    <div class="pt-5 space-y-2.5">
+      <button type="button" onclick="startSimulationAs('seeker'); closeMobileMenu();"
+        class="hc-btn-primary w-full py-3 px-4 rounded-full bg-brand-navy hover:bg-brand-navyHover text-white font-bold text-sm text-center shadow-xs transition-all">
+        Mulai Simulasi
+      </button>
+      <button type="button" onclick="openFeedbackModal(); closeMobileMenu();"
+        class="hc-btn-secondary w-full py-3 px-4 rounded-full bg-rose-50/90 hover:bg-rose-100/80 border border-rose-200/90 text-rose-800 font-bold text-sm flex items-center justify-center gap-2 transition-all">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        <span>Beri Masukan</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- KONTEN UTAMA -->
+  <main id="main-content" class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-7">
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN 0: MENU BERANDA (GAYA HANGAT EDITORIAL + WINDOW + POLAROID)   -->
+    <!-- ===================================================================== -->
+    <section id="view-home" aria-label="Beranda Smart Matching" class="space-y-8 sm:space-y-12 fade-in">
+      
+      <!-- 1. HEAD SECTION / HERO GAYA RUANG PULIH -->
+      <div class="pt-2 sm:pt-4 pb-2 text-center">
+        
+        <!-- Judul Utama Display: Script Accent + Bold Espresso Heading -->
+        <div class="mb-5 sm:mb-7">
+          <p class="font-script text-3xl sm:text-5xl text-[#4A7C9B] font-bold tracking-wide -mb-1 sm:-mb-2">
+            kesempatan setara,
+          </p>
+          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-[#2D1E17] tracking-tight leading-none">
+            smart matching
+          </h1>
+        </div>
+
+        <!-- Susunan Utama: Polaroid Kiri + Kartu Window macOS Tengah + Polaroid Kanan -->
+        <div class="relative max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-center gap-4 md:gap-0">
+          
+          <!-- Polaroid Kiri (Tampil di Desktop sejajar, dan berdampingan 2 kolom di Mobile) -->
+          <div class="hidden md:block w-44 lg:w-52 shrink-0 -mr-5 z-10 -rotate-6 polaroid-card hc-card">
+            <div class="aspect-[4/4.3] rounded-xs overflow-hidden bg-amber-100">
+              <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=500&q=80"
+                onerror="this.src='https://placehold.co/400x430/E2E8F0/1E293B?text=Kerja+Inklusif'"
+                alt="Rekan kerja penyandang disabilitas berdiskusi ramah di kantor"
+                class="w-full h-full object-cover" />
+            </div>
+            <p class="mt-2 text-xs font-semibold text-stone-600 hc-muted text-center">kompetensi setara</p>
+          </div>
+
+          <!-- Kartu Tengah Gaya Window macOS ("selamat datang") -->
+          <div class="hc-card w-full max-w-xl bg-white rounded-2xl border border-stone-200/90 shadow-lg overflow-hidden z-20">
+            <!-- Top Bar Window macOS -->
+            <div class="bg-[#EDE7DC] hc-card px-4 py-2.5 border-b border-stone-200/80 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#FF5F56] inline-block" aria-hidden="true"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#FFBD2E] inline-block" aria-hidden="true"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#27C93F] inline-block" aria-hidden="true"></span>
+              <span class="ml-1.5 text-xs font-medium text-stone-500 hc-muted">selamat datang</span>
+            </div>
+
+            <!-- Isi Kartu Window -->
+            <div class="p-5 sm:p-8 text-center space-y-4">
+              <h2 class="text-base sm:text-xl font-extrabold text-[#2D1E17] leading-snug">
+                Setiap kompetensi layak dihargai.
+                <span class="bg-sky-100/90 text-brand-navy px-1.5 py-0.5 rounded-md inline-block mt-1 sm:mt-0">
+                  Setiap akomodasi disiapkan sejak awal.
+                </span>
+              </h2>
+
+              <p class="text-xs sm:text-sm text-stone-600 hc-muted max-w-md mx-auto leading-relaxed">
+                <strong>Smart Matching</strong> hadir sebagai jembatan yang mempertemukan pencari kerja penyandang disabilitas dengan perusahaan mitra secara transparan, adil, dan manusiawi.
+              </p>
+
+              <!-- 2 Tombol CTA Utama Pill-Rounded -->
+              <div class="pt-1 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+                <button type="button" onclick="startSimulationAs('seeker')"
+                  class="hc-btn-primary inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-brand-navy hover:bg-brand-navyHover text-white font-bold text-xs sm:text-sm shadow-xs transition-all">
+                  <span>Mulai Simulasi</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <a href="#tentang-section" onclick="navigateToHomeAnchor('tentang-section', event)"
+                  class="hc-btn-secondary inline-flex items-center justify-center px-5 sm:px-6 py-2.5 sm:py-3 rounded-full border border-stone-300 bg-[#FAF7F0] hover:bg-stone-100 text-[#2D1E17] font-bold text-xs sm:text-sm transition-all">
+                  Kenali Smart Matching
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Polaroid Kanan (Desktop) -->
+          <div class="hidden md:block w-44 lg:w-52 shrink-0 -ml-5 z-10 rotate-6 polaroid-card hc-card">
+            <div class="aspect-[4/4.3] rounded-xs overflow-hidden bg-sky-100">
+              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=500&q=80"
+                onerror="this.src='https://placehold.co/400x430/E0F2FE/1E3A8A?text=Akomodasi+Siap'"
+                alt="Tim inklusif berkolaborasi bersama di ruang kerja yang aksesibel"
+                class="w-full h-full object-cover" />
+            </div>
+            <p class="mt-2 text-xs font-semibold text-stone-600 hc-muted text-center">siap mendukung</p>
+          </div>
+
+          <!-- Dua Polaroid Berdampingan di Layar Mobile (2 Kolom Kompak) -->
+          <div class="grid grid-cols-2 gap-3 w-full max-w-sm md:hidden mt-1 px-2">
+            <div class="-rotate-2 polaroid-card hc-card">
+              <div class="aspect-[4/3.5] rounded-xs overflow-hidden bg-amber-100">
+                <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=400&q=80"
+                  onerror="this.src='https://placehold.co/400x350/E2E8F0/1E293B?text=Kompetensi'"
+                  alt="Ilustrasi kerja inklusif"
+                  class="w-full h-full object-cover" />
+              </div>
+              <p class="mt-1.5 text-[11px] font-semibold text-stone-600 hc-muted text-center">kompetensi setara</p>
+            </div>
+            <div class="rotate-2 polaroid-card hc-card">
+              <div class="aspect-[4/3.5] rounded-xs overflow-hidden bg-sky-100">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=400&q=80"
+                  onerror="this.src='https://placehold.co/400x350/E0F2FE/1E3A8A?text=Akomodasi'"
+                  alt="Ilustrasi tim inklusif"
+                  class="w-full h-full object-cover" />
+              </div>
+              <p class="mt-1.5 text-[11px] font-semibold text-stone-600 hc-muted text-center">siap mendukung</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 4 Ikon Folder Navigasi Cepat di Bawah Kartu Window (Gaya Referensi) -->
+        <div class="mt-7 sm:mt-10 max-w-2xl mx-auto grid grid-cols-4 gap-2 sm:gap-6">
+          <button type="button" onclick="startSimulationAs('seeker')" class="group flex flex-col items-center gap-1.5 p-2 rounded-2xl hover:bg-white/70 transition-all">
+            <svg class="w-11 h-11 sm:w-14 sm:h-14 text-[#5BA4D6] group-hover:scale-110 transition-transform drop-shadow-xs" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M2 6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6z"/>
+            </svg>
+            <span class="text-[11px] sm:text-xs font-bold text-[#2D1E17]">pencari kerja</span>
+          </button>
+
+          <button type="button" onclick="startSimulationAs('company')" class="group flex flex-col items-center gap-1.5 p-2 rounded-2xl hover:bg-white/70 transition-all">
+            <svg class="w-11 h-11 sm:w-14 sm:h-14 text-[#5BA4D6] group-hover:scale-110 transition-transform drop-shadow-xs" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M2 6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6z"/>
+            </svg>
+            <span class="text-[11px] sm:text-xs font-bold text-[#2D1E17]">perusahaan</span>
+          </button>
+
+          <a href="#tentang-section" onclick="navigateToHomeAnchor('tentang-section', event)" class="group flex flex-col items-center gap-1.5 p-2 rounded-2xl hover:bg-white/70 transition-all">
+            <svg class="w-11 h-11 sm:w-14 sm:h-14 text-[#5BA4D6] group-hover:scale-110 transition-transform drop-shadow-xs" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M2 6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6z"/>
+            </svg>
+            <span class="text-[11px] sm:text-xs font-bold text-[#2D1E17]">tentang sistem</span>
+          </a>
+
+          <a href="#tutorial-section" onclick="navigateToHomeAnchor('tutorial-section', event)" class="group flex flex-col items-center gap-1.5 p-2 rounded-2xl hover:bg-white/70 transition-all">
+            <svg class="w-11 h-11 sm:w-14 sm:h-14 text-[#5BA4D6] group-hover:scale-110 transition-transform drop-shadow-xs" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M2 6a2 2 0 0 1 2-2h5l2 2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6z"/>
+            </svg>
+            <span class="text-[11px] sm:text-xs font-bold text-[#2D1E17]">panduan pakai</span>
+          </a>
+        </div>
+
+        <p class="font-script text-xl sm:text-2xl text-stone-500 hc-muted mt-4">(2026)</p>
+      </div>
+
+      <!-- 2. SEKILAS TENTANG SMART MATCHING & NILAI PANCASILA -->
+      <div id="tentang-section" class="bg-white hc-card rounded-2xl sm:rounded-3xl border border-stone-200/90 p-5 sm:p-8 shadow-xs space-y-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-brand-teal">Tentang Sistem</span>
+          <h2 class="text-lg sm:text-2xl font-extrabold text-[#2D1E17] mt-0.5">Sekilas Tentang Smart Matching</h2>
+          <p class="text-xs sm:text-sm text-stone-600 hc-muted mt-1.5 leading-relaxed">
+            Prototype ini memakai pencocokan berbasis aturan (<em>rule-based</em>) 3 tahap sehingga transparan, adil, dan tidak memerlukan kecerdasan buatan yang rumit.
+          </p>
+        </div>
+
+        <!-- 3 Tahap Aturan (Grid Kompak) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-2xl bg-[#FAF7F0] hc-card border border-stone-200/90">
+            <span class="inline-block px-2 py-0.5 rounded-md bg-sky-100 text-brand-navy text-[11px] font-extrabold mb-1.5">TAHAP 1</span>
+            <h3 class="text-sm font-extrabold text-[#2D1E17]">Penyaringan Bidang Kerja</h3>
+            <p class="text-xs text-stone-600 hc-muted mt-1">Menyaring lowongan yang relevan dengan bidang minat dan latar belakang pelamar.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#FAF7F0] hc-card border border-stone-200/90">
+            <span class="inline-block px-2 py-0.5 rounded-md bg-teal-100 text-teal-900 text-[11px] font-extrabold mb-1.5">TAHAP 2</span>
+            <h3 class="text-sm font-extrabold text-[#2D1E17]">Skor Kecocokan Keahlian</h3>
+            <p class="text-xs text-stone-600 hc-muted mt-1">Membandingkan keterampilan pelamar dengan kebutuhan lowongan secara objektif.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#FAF7F0] hc-card border border-stone-200/90">
+            <span class="inline-block px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-extrabold mb-1.5">TAHAP 3</span>
+            <h3 class="text-sm font-extrabold text-[#2D1E17]">Transparansi Akomodasi</h3>
+            <p class="text-xs text-stone-600 hc-muted mt-1">Menampilkan status fasilitas yang <strong>Sudah Tersedia</strong> atau <strong>Dapat Disiapkan</strong> sejak awal.</p>
+          </div>
+        </div>
+
+        <!-- Landasan Nilai Pancasila (2 Kolom Sejajar) -->
+        <div class="grid grid-cols-2 gap-2.5 sm:gap-4 pt-1">
+          <div class="p-3 sm:p-4 rounded-2xl border border-brand-navy/20 bg-sky-50/60 hc-card">
+            <p class="text-xs sm:text-sm font-extrabold text-brand-navy">⚖️ Sila Kedua Pancasila</p>
+            <p class="text-[11px] sm:text-xs text-stone-700 hc-muted mt-1">Penilaian rekrutmen yang adil, manusiawi, dan menghormati martabat setiap individu.</p>
+          </div>
+          <div class="p-3 sm:p-4 rounded-2xl border border-brand-teal/20 bg-teal-50/60 hc-card">
+            <p class="text-xs sm:text-sm font-extrabold text-brand-teal">🤝 Sila Kelima Pancasila</p>
+            <p class="text-[11px] sm:text-xs text-stone-700 hc-muted mt-1">Pemerataan kesempatan kerja yang layak dan inklusif bagi penyandang disabilitas.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. TUTORIAL PENGGUNAAN (2 Kolom Kompak di Mobile & Desktop) -->
+      <div id="tutorial-section" class="bg-white hc-card rounded-2xl sm:rounded-3xl border border-stone-200/90 p-5 sm:p-8 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-brand-teal">Panduan Praktis</span>
+            <h2 class="text-lg sm:text-2xl font-extrabold text-[#2D1E17] mt-0.5">Tutorial Penggunaan Simulasi</h2>
+          </div>
+          <button type="button" onclick="startSimulationAs('seeker')"
+            class="hc-btn-primary self-start sm:self-center px-4 py-2 rounded-full bg-brand-navy hover:bg-brand-navyHover text-white text-xs sm:text-sm font-bold">
+            Coba Sekarang →
+          </button>
+        </div>
+
+        <!-- 4 Langkah Tutorial dalam Grid 2 Kolom -->
+        <div class="grid grid-cols-2 gap-2.5 sm:gap-4">
+          <div class="p-3 sm:p-4 rounded-2xl border border-stone-200 bg-[#FAF7F0] hc-card">
+            <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-brand-navy text-white text-xs font-extrabold flex items-center justify-center mb-2">1</div>
+            <h3 class="text-xs sm:text-base font-extrabold text-[#2D1E17]">Isi Data & Bidang</h3>
+            <p class="text-[11px] sm:text-xs text-stone-600 hc-muted mt-1">Masukkan nama, domisili, serta bidang pekerjaan yang Anda minati.</p>
+          </div>
+
+          <div class="p-3 sm:p-4 rounded-2xl border border-stone-200 bg-[#FAF7F0] hc-card">
+            <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-brand-teal text-white text-xs font-extrabold flex items-center justify-center mb-2">2</div>
+            <h3 class="text-xs sm:text-base font-extrabold text-[#2D1E17]">Pilih Akomodasi</h3>
+            <p class="text-[11px] sm:text-xs text-stone-600 hc-muted mt-1">Centang kebutuhan akses kerja seperti kursi roda, pembaca layar, atau jam fleksibel.</p>
+          </div>
+
+          <div class="p-3 sm:p-4 rounded-2xl border border-stone-200 bg-[#FAF7F0] hc-card">
+            <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-brand-navy text-white text-xs font-extrabold flex items-center justify-center mb-2">3</div>
+            <h3 class="text-xs sm:text-base font-extrabold text-[#2D1E17]">Tentukan Keahlian</h3>
+            <p class="text-[11px] sm:text-xs text-stone-600 hc-muted mt-1">Pilih keterampilan yang dikuasai untuk menghitung skor kompetensi otomatis.</p>
+          </div>
+
+          <div class="p-3 sm:p-4 rounded-2xl border border-stone-200 bg-[#FAF7F0] hc-card">
+            <div class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-brand-teal text-white text-xs font-extrabold flex items-center justify-center mb-2">4</div>
+            <h3 class="text-xs sm:text-base font-extrabold text-[#2D1E17]">Cek Hasil & Uji HR</h3>
+            <p class="text-[11px] sm:text-xs text-stone-600 hc-muted mt-1">Lihat lowongan cocok atau beralih ke mode Perusahaan Mitra untuk simulasi HR.</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN 1: SIMULASI PENCARI KERJA (STEPPER 4 LANGKAH KOMPAK)          -->
+    <!-- ===================================================================== -->
+    <section id="view-seeker" class="hidden" aria-label="Simulasi Pencari Kerja">
+      
+      <!-- Bar Atas Simulasi: Switcher Peran & Info Profil Ringkas (Desktop & Mobile) -->
+      <div class="mb-4 bg-white hc-card border border-slate-200 rounded-2xl p-2.5 sm:px-4 sm:py-3 flex flex-wrap items-center justify-between gap-2">
+        <div role="tablist" aria-label="Pilih Peran Simulasi" class="inline-flex p-1 bg-slate-100 hc-card rounded-xl border border-slate-200 w-full sm:w-auto">
+          <button type="button" role="tab" id="tab-seeker" aria-selected="true" onclick="switchRole('seeker')"
+            class="flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-brand-navy text-white shadow-xs hc-btn-primary">
+            1. Pencari Kerja
+          </button>
+          <button type="button" role="tab" id="tab-company" aria-selected="false" onclick="switchRole('company')"
+            class="flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-700 hover:text-slate-900">
+            2. Perusahaan Mitra
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between w-full sm:w-auto gap-2.5">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-full bg-brand-navy text-white flex items-center justify-center font-bold text-xs" id="header-avatar">N</div>
+            <div>
+              <p class="text-xs font-bold text-slate-900 leading-tight" id="header-greeting">Halo, Nesya Vira</p>
+              <p class="text-[11px] text-slate-500 hc-muted" id="header-substatus">Langkah 1 dari 4 • Pencari Kerja</p>
+            </div>
+          </div>
+          <button type="button" onclick="showPage('home')" class="text-xs font-bold text-brand-navy hover:underline px-2 py-1">
+            ← Beranda
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Stepper Horizontal Kompak -->
+      <nav aria-label="Tahapan Pengisian Profil" class="mb-4 sm:mb-6">
+        <p class="text-center text-xs sm:text-sm font-bold text-slate-800 mb-2.5" id="stepper-heading">
+          Langkah 1: Data Diri & Bidang Pekerjaan
+        </p>
+        <ol class="grid grid-cols-4 gap-1 sm:gap-3 max-w-2xl mx-auto">
+          <!-- Step 1 -->
+          <li>
+            <button type="button" onclick="goToStep(1)" id="step-btn-1"
+              class="w-full flex flex-col items-center group focus:outline-none">
+              <div class="w-full flex items-center">
+                <div class="flex-1 h-0.5 bg-transparent"></div>
+                <div id="step-dot-1" class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold border-2 transition-all bg-white border-brand-teal text-brand-teal">
+                  1
+                </div>
+                <div id="step-line-1" class="flex-1 h-0.5 bg-slate-200 transition-all"></div>
+              </div>
+              <span id="step-label-1" class="mt-1 text-[11px] sm:text-xs font-extrabold text-slate-900 text-center">1. Data Diri</span>
+            </button>
+          </li>
+
+          <!-- Step 2 -->
+          <li>
+            <button type="button" onclick="goToStep(2)" id="step-btn-2"
+              class="w-full flex flex-col items-center group focus:outline-none">
+              <div class="w-full flex items-center">
+                <div id="step-line-2a" class="flex-1 h-0.5 bg-slate-200 transition-all"></div>
+                <div id="step-dot-2" class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold border-2 transition-all bg-white border-slate-300 text-slate-500">
+                  2
+                </div>
+                <div id="step-line-2b" class="flex-1 h-0.5 bg-slate-200 transition-all"></div>
+              </div>
+              <span id="step-label-2" class="mt-1 text-[11px] sm:text-xs font-semibold text-slate-500 hc-muted text-center">2. Akomodasi</span>
+            </button>
+          </li>
+
+          <!-- Step 3 -->
+          <li>
+            <button type="button" onclick="goToStep(3)" id="step-btn-3"
+              class="w-full flex flex-col items-center group focus:outline-none">
+              <div class="w-full flex items-center">
+                <div id="step-line-3a" class="flex-1 h-0.5 bg-slate-200 transition-all"></div>
+                <div id="step-dot-3" class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold border-2 transition-all bg-white border-slate-300 text-slate-500">
+                  3
+                </div>
+                <div id="step-line-3b" class="flex-1 h-0.5 bg-slate-200 transition-all"></div>
+              </div>
+              <span id="step-label-3" class="mt-1 text-[11px] sm:text-xs font-semibold text-slate-500 hc-muted text-center">3. Keahlian</span>
+            </button>
+          </li>
+
+          <!-- Step 4 -->
+          <li>
+            <button type="button" onclick="goToStep(4)" id="step-btn-4"
+              class="w-full flex flex-col items-center group focus:outline-none">
+              <div class="w-full flex items-center">
+                <div id="step-line-4a" class="flex-1 h-0.5 bg-slate-200 transition-all"></div>
+                <div id="step-dot-4" class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold border-2 transition-all bg-white border-slate-300 text-slate-500">
+                  4
+                </div>
+                <div class="flex-1 h-0.5 bg-transparent"></div>
+              </div>
+              <span id="step-label-4" class="mt-1 text-[11px] sm:text-xs font-semibold text-slate-500 hc-muted text-center">4. Hasil</span>
+            </button>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- KARTU UTAMA STEPPER (Padding Kompak di Mobile) -->
+      <div class="bg-white hc-card rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xs p-4 sm:p-7 fade-in">
+        
+        <!-- ==================== LANGKAH 1: DATA DIRI & BIDANG (2 KOLOM DI MOBILE) ==================== -->
+        <div id="step-panel-1" class="space-y-4 sm:space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <h1 class="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight">Data Diri & Bidang Pekerjaan</h1>
+            <p class="text-slate-600 hc-muted mt-0.5 text-xs sm:text-sm">Lengkapi identitas dasar dan bidang pekerjaan untuk penyaringan tahap pertama.</p>
+          </div>
+
+          <!-- Grid 2 Kolom Sejajar pada Mobile & Desktop untuk Nama & Domisili -->
+          <div class="grid grid-cols-2 gap-2.5 sm:gap-4">
+            <div>
+              <label for="seeker-name" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">Nama Lengkap</label>
+              <input type="text" id="seeker-name" value="Nesya Vira" oninput="updateSeekerBasic()"
+                class="hc-input w-full px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium focus:border-brand-teal focus:outline-none" />
+            </div>
+            <div>
+              <label for="seeker-city" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">Domisili / Lokasi</label>
+              <input type="text" id="seeker-city" value="Semarang / Remote" oninput="updateSeekerBasic()"
+                class="hc-input w-full px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium focus:border-brand-teal focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-xs sm:text-sm font-bold text-slate-800 mb-2">Pilih Bidang Pekerjaan Utama (Tahap 1):</span>
+            <!-- Grid 2 Kolom di Mobile, 3 Kolom di Desktop -->
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3" role="radiogroup" aria-label="Pilih Bidang Pekerjaan" id="field-options-container">
+              <!-- Diisi oleh JS -->
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex justify-end">
+            <button type="button" onclick="goToStep(2)"
+              class="hc-btn-primary inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-brand-navy hover:bg-brand-navyHover text-white font-bold text-xs sm:text-sm shadow-xs transition-all">
+              <span>Simpan & Lanjutkan</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== LANGKAH 2: KEBUTUHAN AKOMODASI (2 KOLOM KOMPAK) ==================== -->
+        <div id="step-panel-2" class="hidden space-y-4 sm:space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <h1 class="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight">Kebutuhan Akomodasi Kerja</h1>
+            <p class="text-slate-600 hc-muted mt-0.5 text-xs sm:text-sm">
+              Pilih fasilitas pendukung yang Anda butuhkan agar perusahaan dapat menyiapkannya sejak awal.
+            </p>
+          </div>
+
+          <div>
+            <p class="text-xs sm:text-sm font-bold text-slate-800 mb-2.5" id="accom-group-label">
+              Pilih akomodasi yang diperlukan di tempat kerja:
+            </p>
+            
+            <!-- Grid 2 Kolom Sejajar di Mobile, 3 Kolom di Desktop -->
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3.5" role="group" aria-labelledby="accom-group-label" id="accommodation-cards-container">
+              <!-- Diisi oleh JS secara interaktif -->
+            </div>
+          </div>
+
+          <!-- Informasi Tambahan (Opsional) -->
+          <div>
+            <label for="seeker-accom-notes" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
+              Catatan Tambahan <span class="font-normal text-slate-500 hc-muted">(Opsional)</span>
+            </label>
+            <textarea id="seeker-accom-notes" rows="2" oninput="updateSeekerNotes()"
+              placeholder="Contoh: Juru bahasa isyarat saat wawancara, atau meja kerja kursi roda..."
+              class="hc-input w-full px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:border-brand-teal focus:outline-none">Meja kerja dengan ruang gerak kursi roda standar dan layar monitor 24 inci.</textarea>
+          </div>
+
+          <!-- Banner Privasi Terjamin Kompak -->
+          <div class="flex items-center gap-2.5 bg-slate-50 hc-card border border-slate-200/90 rounded-xl px-3 py-2.5">
+            <svg class="w-4 h-4 text-brand-navy shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <p class="text-[11px] sm:text-xs text-slate-700 hc-muted">
+              <strong class="font-bold text-slate-900">Privasi Terjamin:</strong> Data akomodasi hanya digunakan untuk pencocokan transparan dengan perusahaan mitra.
+            </p>
+          </div>
+
+          <!-- Navigasi Bawah Langkah 2 -->
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <button type="button" onclick="goToStep(1)"
+              class="hc-btn-secondary px-4 py-2.5 rounded-xl text-slate-700 font-bold text-xs sm:text-sm hover:bg-slate-100 transition-colors">
+              ← Kembali
+            </button>
+            <button type="button" onclick="goToStep(3)"
+              class="hc-btn-primary inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-brand-navy hover:bg-brand-navyHover text-white font-bold text-xs sm:text-sm shadow-xs transition-all">
+              <span>Simpan & Lanjutkan</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== LANGKAH 3: KETERAMPILAN & PENGALAMAN (2 KOLOM) ==================== -->
+        <div id="step-panel-3" class="hidden space-y-4 sm:space-y-5">
+          <div class="border-b border-slate-100 pb-3">
+            <h1 class="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight">Keterampilan & Pengalaman</h1>
+            <p class="text-slate-600 hc-muted mt-0.5 text-xs sm:text-sm">
+              Pilih keterampilan yang dikuasai untuk menghitung skor kecocokan kompetensi (Tahap 2).
+            </p>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
+              <span class="text-xs sm:text-sm font-bold text-slate-800">Keahlian Bidang <span id="selected-field-badge" class="text-brand-teal underline">Administrasi & Logistik</span>:</span>
+              <span class="text-[11px] font-semibold text-slate-500 hc-muted" id="skill-count-text">4 dipilih</span>
+            </div>
+
+            <!-- Grid 2 Kolom di Mobile untuk Pilihan Keterampilan -->
+            <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2" id="skill-tags-container" role="group" aria-label="Pilih Keterampilan">
+              <!-- Diisi oleh JS -->
+            </div>
+
+            <!-- Tambah Keterampilan Kustom -->
+            <div class="mt-3 flex gap-2">
+              <label for="custom-skill-input" class="sr-only">Tambah keterampilan lainnya</label>
+              <input type="text" id="custom-skill-input" placeholder="Tambah keahlian lain..."
+                onkeydown="if(event.key==='Enter'){event.preventDefault(); addCustomSkill();}"
+                class="hc-input flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:border-brand-teal focus:outline-none" />
+              <button type="button" onclick="addCustomSkill()"
+                class="hc-btn-secondary px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 font-bold text-xs sm:text-sm text-slate-800 shrink-0">
+                + Tambah
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="seeker-experience" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
+              Ringkasan Pengalaman Kerja / Pelatihan
+            </label>
+            <textarea id="seeker-experience" rows="2" oninput="updateSeekerExp()"
+              class="hc-input w-full px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:border-brand-teal focus:outline-none">2 tahun pengalaman sebagai Staf Administrasi Gudang & Pengarsipan Digital, terbiasa mengelola laporan stok harian.</textarea>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <button type="button" onclick="goToStep(2)"
+              class="hc-btn-secondary px-4 py-2.5 rounded-xl text-slate-700 font-bold text-xs sm:text-sm hover:bg-slate-100 transition-colors">
+              ← Kembali
+            </button>
+            <button type="button" onclick="goToStep(4)"
+              class="hc-btn-primary inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-brand-navy hover:bg-brand-navyHover text-white font-bold text-xs sm:text-sm shadow-xs transition-all">
+              <span>Lihat Hasil Cocok</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== LANGKAH 4: HASIL PENCOCOKAN 3 TAHAP ==================== -->
+        <div id="step-panel-4" class="hidden space-y-4 sm:space-y-5">
+          <div class="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-teal-50 text-brand-teal text-[11px] font-extrabold mb-1">
+                ✓ Pencocokan 3 Tahap Selesai
+              </span>
+              <h1 class="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight">Rekomendasi Lowongan Cocok</h1>
+            </div>
+            <button type="button" onclick="goToStep(2)"
+              class="hc-btn-secondary self-start sm:self-center inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-800 hover:bg-slate-50">
+              <span>✎ Ubah Akomodasi</span>
+            </button>
+          </div>
+
+          <!-- Ringkasan Evaluasi 3 Tahap Kompak -->
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <div class="bg-slate-50 hc-card p-2.5 rounded-xl border border-slate-200/80">
+              <span class="text-[10px] font-extrabold text-brand-navy block">TAHAP 1 • BIDANG</span>
+              <p class="font-bold text-slate-900 mt-0.5 truncate" id="summary-stage-1">Administrasi</p>
+            </div>
+            <div class="bg-slate-50 hc-card p-2.5 rounded-xl border border-slate-200/80">
+              <span class="text-[10px] font-extrabold text-brand-teal block">TAHAP 2 • KEAHLIAN</span>
+              <p class="font-bold text-slate-900 mt-0.5" id="summary-stage-2">4 Aktif</p>
+            </div>
+            <div class="bg-slate-50 hc-card p-2.5 rounded-xl border border-slate-200/80">
+              <span class="text-[10px] font-extrabold text-amber-700 block">TAHAP 3 • AKOMODASI</span>
+              <p class="font-bold text-slate-900 mt-0.5" id="summary-stage-3">2 Kebutuhan</p>
+            </div>
+          </div>
+
+          <!-- Filter Tampilan Lowongan -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs font-bold text-slate-700" id="match-count-label">Menampilkan lowongan cocok</p>
+            <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700">
+              <input type="checkbox" id="toggle-all-fields" onchange="renderJobMatches()" class="w-4 h-4 rounded accent-brand-teal" />
+              <span>Tampilkan lintas bidang</span>
+            </label>
+          </div>
+
+          <!-- Daftar Kartu Lowongan Hasil Matching -->
+          <div id="job-matches-container" class="space-y-3">
+            <!-- Diisi secara dinamis oleh mesin matching -->
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <button type="button" onclick="goToStep(3)"
+              class="hc-btn-secondary px-4 py-2.5 rounded-xl text-slate-700 font-bold text-xs sm:text-sm hover:bg-slate-100 transition-colors">
+              ← Ubah Keahlian
+            </button>
+            <button type="button" onclick="openFeedbackModal()"
+              class="hc-btn-primary inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-teal hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-xs transition-all">
+              <span>Beri Masukan Uji Coba</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN 2: MODE PERUSAHAAN MITRA (KOMPAK & 2 KOLOM DI MOBILE)         -->
+    <!-- ===================================================================== -->
+    <section id="view-company" class="hidden space-y-4 sm:space-y-6 fade-in" aria-label="Simulasi Perusahaan Mitra">
+      
+      <!-- Bar Switcher Peran -->
+      <div class="bg-white hc-card border border-slate-200 rounded-2xl p-2.5 sm:px-4 sm:py-3 flex flex-wrap items-center justify-between gap-2">
+        <div role="tablist" aria-label="Pilih Peran Simulasi Perusahaan" class="inline-flex p-1 bg-slate-100 hc-card rounded-xl border border-slate-200 w-full sm:w-auto">
+          <button type="button" onclick="switchRole('seeker')"
+            class="flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-700 hover:text-slate-900">
+            1. Pencari Kerja
+          </button>
+          <button type="button" onclick="switchRole('company')"
+            class="flex-1 sm:flex-initial px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-brand-navy text-white shadow-xs hc-btn-primary">
+            2. Perusahaan Mitra
+          </button>
+        </div>
+
+        <button type="button" onclick="showPage('home')" class="text-xs font-bold text-brand-navy hover:underline px-2 py-1 ml-auto">
+          ← Beranda
+        </button>
+      </div>
+
+      <!-- Header Mode Perusahaan -->
+      <div class="bg-white hc-card rounded-2xl sm:rounded-3xl border border-slate-200 p-4 sm:p-7 shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-brand-navy text-[11px] font-extrabold mb-1">Portal Perusahaan Mitra</span>
+            <h1 class="text-lg sm:text-2xl font-extrabold text-slate-900">Kelola Lowongan & Akomodasi</h1>
+            <p class="text-slate-600 hc-muted mt-0.5 text-xs sm:text-sm">
+              Tentukan fasilitas yang <strong>Sudah Tersedia</strong> atau <strong>Dapat Disiapkan</strong>.
+            </p>
+          </div>
+          <button type="button" onclick="toggleCompanyForm()" id="btn-toggle-job-form"
+            class="hc-btn-primary self-start sm:self-center inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-navy hover:bg-brand-navyHover text-white font-bold text-xs sm:text-sm shadow-xs">
+            <span>+ Buka Lowongan Baru</span>
+          </button>
+        </div>
+
+        <!-- Formulir Tambah Lowongan Baru (2 Kolom di Mobile) -->
+        <form id="company-job-form" onsubmit="handleCreateJob(event)" class="hidden mt-4 bg-slate-50 hc-card border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm sm:text-lg font-extrabold text-slate-900">Pembukaan Lowongan Inklusif</h2>
+            <button type="button" onclick="toggleCompanyForm()" class="text-xs font-bold text-slate-500 hover:text-slate-800">Tutup ✕</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 sm:gap-3.5">
+            <div>
+              <label for="job-company-name" class="block text-xs font-bold text-slate-800 mb-1">Nama Perusahaan</label>
+              <input type="text" id="job-company-name" required value="PT Karya Inklusi Nusantara"
+                class="hc-input w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+            </div>
+            <div>
+              <label for="job-title" class="block text-xs font-bold text-slate-800 mb-1">Posisi Lowongan</label>
+              <input type="text" id="job-title" required placeholder="Contoh: Staf Admin"
+                class="hc-input w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+            </div>
+            <div>
+              <label for="job-field" class="block text-xs font-bold text-slate-800 mb-1">Bidang Kerja</label>
+              <select id="job-field" class="hc-input w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+                <option value="Administrasi & Logistik">Administrasi & Logistik</option>
+                <option value="IT & Digital">IT & Digital</option>
+                <option value="Layanan Pelanggan">Layanan Pelanggan</option>
+                <option value="Keuangan & Akuntansi">Keuangan & Akuntansi</option>
+                <option value="Kreatif & Desain">Kreatif & Desain</option>
+              </select>
+            </div>
+            <div>
+              <label for="job-location" class="block text-xs font-bold text-slate-800 mb-1">Lokasi & Skema</label>
+              <input type="text" id="job-location" required value="Semarang (Hybrid)"
+                class="hc-input w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label for="job-skills" class="block text-xs font-bold text-slate-800 mb-1">
+              Keterampilan Dibutuhkan (Pisahkan koma)
+            </label>
+            <input type="text" id="job-skills" required value="Microsoft Excel, Entri Data, Pengarsipan Digital, Manajemen Dokumen"
+              class="hc-input w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+          </div>
+
+          <!-- Status Kesiapan Akomodasi Perusahaan (2 Kolom di Mobile) -->
+          <div>
+            <p class="text-xs font-bold text-slate-800 mb-2">Kesiapan Akomodasi Perusahaan:</p>
+            <div class="grid grid-cols-2 gap-2" id="company-accom-selectors">
+              <!-- Diisi oleh JS -->
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="button" onclick="toggleCompanyForm()" class="hc-btn-secondary px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-700">Batal</button>
+            <button type="submit" class="hc-btn-primary px-4 py-2 rounded-xl bg-brand-teal hover:bg-teal-700 text-white text-xs font-bold">
+              Simpan & Cocokkan
+            </button>
+          </div>
+        </form>
+
+        <!-- Pemilih Lowongan Aktif -->
+        <div class="mt-4">
+          <label for="company-active-job-select" class="block text-xs font-bold text-slate-800 mb-1.5">
+            Pilih Lowongan Aktif untuk Melihat Kandidat Cocok:
+          </label>
+          <select id="company-active-job-select" onchange="renderCandidateMatches()"
+            class="hc-input w-full px-3 py-2.5 rounded-xl border-2 border-brand-navy/30 bg-slate-50 text-xs sm:text-sm font-bold text-slate-900">
+            <!-- Diisi oleh JS -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Hasil Daftar Kandidat yang Cocok untuk Perusahaan -->
+      <div class="bg-white hc-card rounded-2xl sm:rounded-3xl border border-slate-200 p-4 sm:p-7 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-base sm:text-xl font-extrabold text-slate-900">Kandidat Sesuai Kriteria</h2>
+            <p class="text-xs text-slate-600 hc-muted">Termasuk profil pelamar simulasi (<strong id="active-seeker-mirror-name">Nesya Vira</strong>).</p>
+          </div>
+          <span id="candidate-count-badge" class="px-3 py-1 rounded-full bg-teal-50 text-brand-teal text-xs font-extrabold">
+            3 Kandidat
+          </span>
+        </div>
+
+        <div id="candidate-matches-container" class="space-y-3">
+          <!-- Diisi oleh JS -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER SEDERHANA & INFORMATIF -->
+  <footer class="bg-white hc-card border-t border-slate-200 mt-8 py-4">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 hc-muted text-center sm:text-left">
+      <p>
+        <strong class="text-slate-800">Smart Matching Prototype</strong> — Mendukung Sila ke-2 & Sila ke-5 Pancasila.
+      </p>
+      <button type="button" onclick="openFeedbackModal()" class="font-bold text-brand-navy hover:underline">
+        Kirim Masukan Uji Coba →
+      </button>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DETAIL LOWONGAN / KANDIDAT & KONFIRMASI LAMARAN                 -->
+  <!-- ===================================================================== -->
+  <div id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+    class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="hc-modal bg-white rounded-3xl border border-slate-200 max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-xl space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <span id="modal-subtitle" class="text-xs font-extrabold uppercase tracking-wider text-brand-teal">Detail Pencocokan</span>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Judul</h3>
+        </div>
+        <button type="button" onclick="closeDetailModal()" aria-label="Tutup jendela detail"
+          class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-700">
+          ✕
+        </button>
+      </div>
+      <div id="modal-body" class="space-y-4 text-sm sm:text-base text-slate-700">
+        <!-- Konten dinamis -->
+      </div>
+      <div id="modal-footer" class="pt-4 border-t border-slate-100 flex flex-wrap justify-end gap-3">
+        <!-- Tombol aksi dinamis -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL UMPAN BALIK UJI COBA PROTOTYPE                                  -->
+  <!-- ===================================================================== -->
+  <div id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="fb-modal-title"
+    class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="hc-modal bg-white rounded-3xl border border-slate-200 max-w-lg w-full p-6 sm:p-8 shadow-xl space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-brand-teal">Evaluasi Tahap Uji Coba</span>
+          <h3 id="fb-modal-title" class="text-xl font-extrabold text-slate-900 mt-1">Masukan Pengembangan Smart Matching</h3>
+        </div>
+        <button type="button" onclick="closeFeedbackModal()" aria-label="Tutup jendela umpan balik"
+          class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-700">
+          ✕
+        </button>
+      </div>
+      <form onsubmit="submitFeedback(event)" class="space-y-4">
+        <div>
+          <label for="fb-aspect" class="block text-sm font-bold text-slate-800 mb-1.5">Aspek yang Dinilai</label>
+          <select id="fb-aspect" class="hc-input w-full px-4 py-3 rounded-xl border border-slate-300 text-base bg-white">
+            <option value="Pilihan Akomodasi">Kelengkapan Pilihan Akomodasi</option>
+            <option value="Kemudahan Tampilan">Kemudahan Tampilan & Aksesibilitas</option>
+            <option value="Aturan Pencocokan">Akurasi Aturan Pencocokan (3 Tahap)</option>
+          </select>
+        </div>
+        <div>
+          <label for="fb-notes" class="block text-sm font-bold text-slate-800 mb-1.5">Saran atau Masukan Anda</label>
+          <textarea id="fb-notes" rows="3" required placeholder="Tuliskan masukan Anda untuk penyempurnaan sistem sebelum diperluas..."
+            class="hc-input w-full px-4 py-3 rounded-xl border border-slate-300 text-base"></textarea>
+        </div>
+        <div id="fb-success-msg" class="hidden p-3.5 rounded-xl bg-teal-50 border border-teal-200 text-teal-900 text-sm font-semibold">
+          Terima kasih! Masukan uji coba Anda telah dicatat untuk perbaikan prototype Smart Matching.
+        </div>
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeFeedbackModal()" class="hc-btn-secondary px-5 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-700">Tutup</button>
+          <button type="submit" class="hc-btn-primary px-6 py-2.5 rounded-xl bg-brand-navy text-white font-bold">Kirim Masukan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LOGIKA APLIKASI & RULE-BASED MATCHING ENGINE (3 TAHAP)                -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. MASTER DATA AKOMODASI (Sesuai Tampilan 2 + Kebutuhan Inklusif Lengkap)
+    const ACCOMMODATIONS = [
+      {
+        id: 'wheelchair',
+        title: 'Akses Kursi Roda',
+        desc: 'Ramp, lift, pintu lebar, dan toilet aksesibel',
+        icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="17" r="4"/><path d="M10 13V6a1 1 0 0 1 1-1h2"/><path d="M10 10h5l2 6h2"/><circle cx="10" cy="4" r="1"/></svg>`
+      },
+      {
+        id: 'hearing',
+        title: 'Perangkat Bantu Dengar & Visual',
+        desc: 'Sistem audio induksi, transkripsi visual, atau dukungan JBI',
+        icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></svg>`
+      },
+      {
+        id: 'screenreader',
+        title: 'Pembaca Layar & Akses Digital',
+        desc: 'Kesesuaian dengan pembaca layar (NVDA/JAWS) & dokumen teks alternatif',
+        icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="m9 8 3 2-3 2"/><path d="M14 12h3"/></svg>`
+      },
+      {
+        id: 'flexible',
+        title: 'Jam Kerja Fleksibel & Remote',
+        desc: 'Pengaturan waktu kerja adaptif, opsi remote/hybrid, atau istirahat terencana',
+        icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><circle cx="16" cy="16" r="3"/><path d="M16 14.5V16l1 1"/></svg>`
+      },
+      {
+        id: 'sensory',
+        title: 'Lingkungan Ramah Sensorik',
+        desc: 'Ruang kerja minim bising, pencahayaan lembut, dan instruksi tertulis jelas',
+        icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`
+      },
+      {
+        id: 'ergonomic',
+        title: 'Perangkat Kerja Ergonomis',
+        desc: 'Meja adaptif, monitor besar, atau perangkat input khusus motorik',
+        icon: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M6 15h12"/><path d="M8 11h8"/><path d="M12 3v8"/></svg>`
+      }
+    ];
+
+    // 2. MASTER DATA BIDANG PEKERJAAN & KETERAMPILAN REKOMENDASI
+    const JOB_FIELDS = {
+      'Administrasi & Logistik': ['Microsoft Excel', 'Entri Data', 'Pengarsipan Digital', 'Manajemen Stok', 'Korespondensi Email', 'Administrasi Perkantoran'],
+      'IT & Digital': ['Pengujian Aksesibilitas Web', 'HTML & CSS', 'JavaScript', 'Pengolahan Data', 'Quality Assurance', 'IT Support'],
+      'Layanan Pelanggan': ['Komunikasi Tertulis / Chat', 'Penanganan Keluhan', 'CRM Dasar', 'Empati & Pelayanan', 'Dokumentasi Tiket'],
+      'Keuangan & Akuntansi': ['Pembukuan Dasar', 'Microsoft Excel', 'Rekonsiliasi Data', 'Administrasi Pajak', 'Audit Dokumen'],
+      'Kreatif & Desain': ['Desain Grafis', 'Canva / Figma', 'Penulisan Konten', 'Penyuntingan Video', 'Media Sosial']
+    };
+
+    // 3. STATE PROFIL PENCARI KERJA (Default: Nesya Vira)
+    let seekerProfile = {
+      name: 'Nesya Vira',
+      city: 'Semarang / Kerja Jarak Jauh (Remote)',
+      field: 'Administrasi & Logistik',
+      accommodations: ['wheelchair', 'hearing'], // Default sesuai Tampilan 2
+      notes: 'Meja kerja dengan ruang gerak cukup untuk kursi roda standar dan layar monitor ukuran 24 inci.',
+      skills: ['Microsoft Excel', 'Entri Data', 'Pengarsipan Digital', 'Manajemen Stok'],
+      experience: '2 tahun pengalaman sebagai Staf Administrasi Gudang & Pengarsipan Digital, terbiasa mengelola laporan stok harian dan korespondensi email.'
+    };
+
+    // 4. DATA LOWONGAN PERUSAHAAN MITRA (Dummy Realistis + Dapat Ditambah)
+    let companyJobs = [
+      {
+        id: 'job-1',
+        company: 'PT Logistik Nusantara',
+        title: 'Staf Administrasi & Data Logistik',
+        field: 'Administrasi & Logistik',
+        location: 'Semarang',
+        salary: 'Rp 4.500.000 - Rp 5.500.000',
+        skills: ['Microsoft Excel', 'Entri Data', 'Pengarsipan Digital', 'Manajemen Stok'],
+        // Status akomodasi: 'ready' (Sudah Tersedia), 'preparable' (Dapat Disiapkan), 'unavailable' (Belum Tersedia)
+        accommodations: {
+          wheelchair: 'ready',
+          hearing: 'preparable',
+          screenreader: 'ready',
+          flexible: 'preparable',
+          sensory: 'ready',
+          ergonomic: 'preparable'
+        },
+        description: 'Mengelola pencatatan distribusi barang, arsip digital dokumen pengiriman, dan laporan inventaris mingguan.'
+      },
+      {
+        id: 'job-2',
+        company: 'Medika Utama Lestari',
+        title: 'Operator Entri Data & Arsip Digital',
+        field: 'Administrasi & Logistik',
+        location: 'Semarang / Hybrid',
+        salary: 'Rp 4.200.000 - Rp 5.000.000',
+        skills: ['Entri Data', 'Pengarsipan Digital', 'Microsoft Excel', 'Administrasi Perkantoran'],
+        accommodations: {
+          wheelchair: 'ready',
+          hearing: 'ready',
+          screenreader: 'ready',
+          flexible: 'ready',
+          sensory: 'preparable',
+          ergonomic: 'ready'
+        },
+        description: 'Digitalisasi rekam administrasi non-medis serta validasi keakuratan data administrasi harian.'
+      },
+      {
+        id: 'job-3',
+        company: 'Global Tech Indonesia',
+        title: 'Customer Support & Chat Specialist',
+        field: 'Layanan Pelanggan',
+        location: 'Jakarta (Remote / WFH)',
+        salary: 'Rp 5.000.000 - Rp 6.200.000',
+        skills: ['Komunikasi Tertulis / Chat', 'Penanganan Keluhan', 'CRM Dasar', 'Dokumentasi Tiket'],
+        accommodations: {
+          wheelchair: 'ready',
+          hearing: 'ready',
+          screenreader: 'ready',
+          flexible: 'ready',
+          sensory: 'ready',
+          ergonomic: 'preparable'
+        },
+        description: 'Melayani pertanyaan pelanggan melalui saluran pesan teks dan email dengan sistem kerja jarak jauh penuh.'
+      },
+      {
+        id: 'job-4',
+        company: 'CV Digital Inklusif Karya',
+        title: 'Junior Web Accessibility Tester',
+        field: 'IT & Digital',
+        location: 'Yogyakarta / Remote',
+        salary: 'Rp 5.500.000 - Rp 7.000.000',
+        skills: ['Pengujian Aksesibilitas Web', 'HTML & CSS', 'Quality Assurance', 'Pengolahan Data'],
+        accommodations: {
+          wheelchair: 'ready',
+          hearing: 'preparable',
+          screenreader: 'ready',
+          flexible: 'ready',
+          sensory: 'ready',
+          ergonomic: 'ready'
+        },
+        description: 'Menguji kesesuaian aplikasi web terhadap standar WCAG 2.1 menggunakan pembaca layar dan navigasi keyboard.'
+      }
+    ];
+
+    // 5. DATA KANDIDAT LAIN (Sebagai Pembanding Bersama Profil Aktif di Mode Perusahaan)
+    const sampleCandidates = [
+      {
+        id: 'cand-2',
+        name: 'Siti Rahmawati',
+        city: 'Semarang',
+        field: 'Administrasi & Logistik',
+        accommodations: ['screenreader', 'flexible'],
+        notes: 'Menggunakan perangkat lunak pembaca layar NVDA.',
+        skills: ['Entri Data', 'Pengarsipan Digital', 'Korespondensi Email', 'Administrasi Perkantoran'],
+        experience: '3 tahun sebagai staf administrasi dan korespondensi dokumen digital.'
+      },
+      {
+        id: 'cand-3',
+        name: 'Dimas Prasetyo',
+        city: 'Surakarta / Remote',
+        field: 'Layanan Pelanggan',
+        accommodations: ['hearing', 'sensory'],
+        notes: 'Komunikasi utama menggunakan teks tertulis / chat.',
+        skills: ['Komunikasi Tertulis / Chat', 'CRM Dasar', 'Dokumentasi Tiket', 'Entri Data'],
+        experience: '1,5 tahun sebagai admin layanan pelanggan e-commerce.'
+      }
+    ];
+
+    // State UI
+    let currentPage = 'home'; // Mulai dari Menu Beranda terlebih dahulu
+    let currentStep = 1;
+    let currentRole = 'seeker';
+    let fontScale = window.innerWidth < 640 ? 0.92 : 1;
+    let isSpeaking = false;
+    let appliedJobIds = new Set();
+    let invitedCandidateIds = new Set();
+
+    // =====================================================================
+    // MESIN PENCOCOKAN BERBASIS ATURAN 3 TAHAP (RULE-BASED ENGINE)
+    // =====================================================================
+    function evaluateMatch(candidate, job) {
+      // TAHAP 1: Kesesuaian Bidang Pekerjaan
+      const fieldMatch = candidate.field === job.field;
+
+      // TAHAP 2: Skor Kecocokan Keterampilan
+      const candSkillsLower = candidate.skills.map(s => s.toLowerCase().trim());
+      const reqSkills = job.skills || [];
+      let matchedSkills = [];
+      let missingSkills = [];
+
+      reqSkills.forEach(req => {
+        if (candSkillsLower.includes(req.toLowerCase().trim())) {
+          matchedSkills.push(req);
+        } else {
+          missingSkills.push(req);
+        }
+      });
+
+      const skillScore = reqSkills.length > 0
+        ? Math.round((matchedSkills.length / reqSkills.length) * 100)
+        : 100;
+
+      // TAHAP 3: Pengecekan Kebutuhan Akomodasi Pelamar vs Kesiapan Perusahaan
+      const accomDetails = candidate.accommodations.map(accId => {
+        const meta = ACCOMMODATIONS.find(a => a.id === accId);
+        const status = job.accommodations[accId] || 'unavailable';
+        return {
+          id: accId,
+          title: meta ? meta.title : accId,
+          status: status // 'ready' | 'preparable' | 'unavailable'
+        };
+      });
+
+      const readyCount = accomDetails.filter(a => a.status === 'ready').length;
+      const prepCount = accomDetails.filter(a => a.status === 'preparable').length;
+      const unavailCount = accomDetails.filter(a => a.status === 'unavailable').length;
+
+      // Hitung skor gabungan yang adil (70% kompetensi + 30% kesiapan akomodasi)
+      const totalAccom = accomDetails.length;
+      const accomScore = totalAccom > 0
+        ? Math.round(((readyCount * 1 + prepCount * 0.85) / totalAccom) * 100)
+        : 100;
+
+      const overallScore = Math.round((skillScore * 0.65) + (accomScore * 0.35));
+
+      return {
+        fieldMatch,
+        skillScore,
+        matchedSkills,
+        missingSkills,
+        accomDetails,
+        readyCount,
+        prepCount,
+        unavailCount,
+        overallScore
+      };
+    }
+
+    // =====================================================================
+    // RENDER STEPPER & FORMULIR PENCARI KERJA
+    // =====================================================================
+    function goToStep(stepNumber) {
+      currentStep = stepNumber;
+
+      // Sembunyikan semua panel, tampilkan panel aktif
+      for (let i = 1; i <= 4; i++) {
+        const panel = document.getElementById(`step-panel-${i}`);
+        if (panel) panel.classList.toggle('hidden', i !== stepNumber);
+      }
+
+      // Perbarui indikator visual stepper
+      const stepTitles = {
+        1: 'Langkah 1: Data Diri & Bidang Pekerjaan',
+        2: 'Langkah 2: Aksesibilitas & Akomodasi',
+        3: 'Langkah 3: Pengalaman & Keterampilan',
+        4: 'Langkah 4: Hasil Pencocokan Lowongan'
+      };
+      document.getElementById('stepper-heading').textContent = stepTitles[stepNumber];
+      document.getElementById('header-substatus').textContent = `Langkah ${stepNumber} dari 4 • Pencari Kerja`;
+
+      for (let i = 1; i <= 4; i++) {
+        const dot = document.getElementById(`step-dot-${i}`);
+        const label = document.getElementById(`step-label-${i}`);
+        const btn = document.getElementById(`step-btn-${i}`);
+
+        if (i < stepNumber) {
+          dot.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold border-2 transition-all bg-brand-teal border-brand-teal text-white';
+          dot.textContent = '✓';
+          label.className = 'mt-2 text-xs sm:text-sm font-semibold text-slate-700 hc-muted text-center';
+          btn.removeAttribute('aria-current');
+        } else if (i === stepNumber) {
+          dot.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold border-2 transition-all bg-white border-brand-teal text-brand-teal ring-4 ring-teal-50';
+          dot.textContent = i;
+          label.className = 'mt-2 text-xs sm:text-sm font-extrabold text-slate-900 text-center';
+          btn.setAttribute('aria-current', 'step');
+        } else {
+          dot.className = 'w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold border-2 transition-all bg-white border-slate-300 text-slate-500';
+          dot.textContent = i;
+          label.className = 'mt-2 text-xs sm:text-sm font-semibold text-slate-500 hc-muted text-center';
+          btn.removeAttribute('aria-current');
+        }
+      }
+
+      // Perbarui garis penghubung stepper
+      document.getElementById('step-line-1').className = `flex-1 h-1 transition-all ${stepNumber >= 2 ? 'bg-brand-teal' : 'bg-slate-200'}`;
+      document.getElementById('step-line-2a').className = `flex-1 h-1 transition-all ${stepNumber >= 2 ? 'bg-brand-teal' : 'bg-slate-200'}`;
+      document.getElementById('step-line-2b').className = `flex-1 h-1 transition-all ${stepNumber >= 3 ? 'bg-brand-teal' : 'bg-slate-200'}`;
+      document.getElementById('step-line-3a').className = `flex-1 h-1 transition-all ${stepNumber >= 3 ? 'bg-brand-teal' : 'bg-slate-200'}`;
+      document.getElementById('step-line-3b').className = `flex-1 h-1 transition-all ${stepNumber >= 4 ? 'bg-brand-teal' : 'bg-slate-200'}`;
+      document.getElementById('step-line-4a').className = `flex-1 h-1 transition-all ${stepNumber >= 4 ? 'bg-brand-teal' : 'bg-slate-200'}`;
+
+      if (stepNumber === 3) renderSkillTags();
+      if (stepNumber === 4) renderJobMatches();
+
+      announceToScreenReader(stepTitles[stepNumber]);
+    }
+
+    function renderFieldOptions() {
+      const container = document.getElementById('field-options-container');
+      container.innerHTML = Object.keys(JOB_FIELDS).map(field => {
+        const isSelected = seekerProfile.field === field;
+        return `
+          <button type="button" role="radio" aria-checked="${isSelected}" onclick="selectField('${field}')"
+            class="hc-option-card ${isSelected ? 'selected border-brand-teal bg-teal-50/50 ring-1 ring-brand-teal/20' : 'border-slate-200 bg-white hover:border-slate-300'} text-left p-2.5 sm:p-3.5 rounded-xl border-2 transition-all flex items-center justify-between gap-2">
+            <span class="font-bold text-xs sm:text-sm text-slate-900 leading-tight">${field}</span>
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] shrink-0 ${isSelected ? 'bg-brand-teal text-white' : 'border-2 border-slate-300'}">
+              ${isSelected ? '✓' : ''}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectField(field) {
+      seekerProfile.field = field;
+      renderFieldOptions();
+      document.getElementById('selected-field-badge').textContent = field;
+      announceToScreenReader(`Bidang pekerjaan dipilih: ${field}`);
+    }
+
+    // Render Kartu Akomodasi Kompak (2 Kolom Sejajar di Mobile & 3 Kolom di Desktop)
+    function renderAccommodationCards() {
+      const container = document.getElementById('accommodation-cards-container');
+      container.innerHTML = ACCOMMODATIONS.map(item => {
+        const isChecked = seekerProfile.accommodations.includes(item.id);
+        return `
+          <button type="button" role="checkbox" aria-checked="${isChecked}" onclick="toggleAccommodation('${item.id}')"
+            class="hc-option-card ${isChecked ? 'selected border-brand-teal bg-teal-50/40 shadow-xs' : 'border-slate-200 bg-white hover:border-slate-300'} relative text-left p-3 sm:p-4 rounded-xl sm:rounded-2xl border-2 transition-all flex flex-col justify-between min-h-[118px] sm:min-h-[145px] group">
+            
+            <div class="flex items-start justify-between w-full mb-2">
+              <div class="${isChecked ? 'text-brand-teal' : 'text-slate-600 group-hover:text-slate-900'} transition-colors scale-90 sm:scale-100 origin-top-left">
+                ${item.icon}
+              </div>
+              <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-extrabold transition-all shrink-0 ${isChecked ? 'bg-brand-teal text-white' : 'rounded-md border-2 border-slate-300 bg-white'}">
+                ${isChecked ? '✓' : ''}
+              </span>
+            </div>
+
+            <div>
+              <h3 class="font-extrabold text-xs sm:text-sm text-slate-900 leading-snug">${item.title}</h3>
+              <p class="text-[11px] sm:text-xs text-slate-600 hc-muted mt-1 line-clamp-2 leading-snug">${item.desc}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleAccommodation(id) {
+      const idx = seekerProfile.accommodations.indexOf(id);
+      const item = ACCOMMODATIONS.find(a => a.id === id);
+      if (idx > -1) {
+        seekerProfile.accommodations.splice(idx, 1);
+        announceToScreenReader(`${item.title} dibatalkan`);
+      } else {
+        seekerProfile.accommodations.push(id);
+        announceToScreenReader(`${item.title} dipilih`);
+      }
+      renderAccommodationCards();
+    }
+
+    function renderSkillTags() {
+      const container = document.getElementById('skill-tags-container');
+      document.getElementById('selected-field-badge').textContent = seekerProfile.field;
+      
+      const recommended = JOB_FIELDS[seekerProfile.field] || [];
+      // Gabungkan rekomendasi bidang dengan keterampilan kustom pelamar
+      const allTags = Array.from(new Set([...recommended, ...seekerProfile.skills]));
+
+      container.innerHTML = allTags.map(skill => {
+        const active = seekerProfile.skills.includes(skill);
+        return `
+          <button type="button" role="checkbox" aria-checked="${active}" onclick="toggleSkill('${skill.replace(/'/g, "\\'")}')"
+            class="hc-option-card ${active ? 'selected border-brand-teal bg-teal-50 text-teal-950 font-bold' : 'border-slate-300 bg-white text-slate-700 font-semibold hover:bg-slate-50'} inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border-2 text-xs sm:text-sm transition-all">
+            <span class="w-4 h-4 rounded-full flex items-center justify-center text-[10px] shrink-0 ${active ? 'bg-brand-teal text-white' : 'border border-slate-400'}">
+              ${active ? '✓' : '+'}
+            </span>
+            <span class="truncate">${skill}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('skill-count-text').textContent = `${seekerProfile.skills.length} dipilih`;
+    }
+
+    function toggleSkill(skill) {
+      const idx = seekerProfile.skills.indexOf(skill);
+      if (idx > -1) {
+        seekerProfile.skills.splice(idx, 1);
+      } else {
+        seekerProfile.skills.push(skill);
+      }
+      renderSkillTags();
+    }
+
+    function addCustomSkill() {
+      const input = document.getElementById('custom-skill-input');
+      const val = input.value.trim();
+      if (!val) return;
+      if (!seekerProfile.skills.includes(val)) {
+        seekerProfile.skills.push(val);
+      }
+      input.value = '';
+      renderSkillTags();
+      announceToScreenReader(`Keterampilan ${val} ditambahkan`);
+    }
+
+    function updateSeekerBasic() {
+      seekerProfile.name = document.getElementById('seeker-name').value.trim() || 'Pencari Kerja';
+      seekerProfile.city = document.getElementById('seeker-city').value.trim() || 'Indonesia';
+      document.getElementById('header-greeting').textContent = `Halo, ${seekerProfile.name}`;
+      document.getElementById('header-avatar').textContent = seekerProfile.name.charAt(0).toUpperCase();
+      document.getElementById('active-seeker-mirror-name').textContent = seekerProfile.name;
+    }
+
+    function updateSeekerNotes() {
+      seekerProfile.notes = document.getElementById('seeker-accom-notes').value;
+    }
+
+    function updateSeekerExp() {
+      seekerProfile.experience = document.getElementById('seeker-experience').value;
+    }
+
+    // =====================================================================
+    // RENDER HASIL PENCOCOKAN LOWONGAN (UNTUK PENCARI KERJA - TAHAP 4)
+    // =====================================================================
+    function renderJobMatches() {
+      const showAllFields = document.getElementById('toggle-all-fields').checked;
+      
+      // Perbarui ringkasan 3 tahap
+      document.getElementById('summary-stage-1').textContent = seekerProfile.field;
+      document.getElementById('summary-stage-2').textContent = `${seekerProfile.skills.length} Keterampilan Aktif`;
+      document.getElementById('summary-stage-3').textContent = `${seekerProfile.accommodations.length} Kebutuhan Akomodasi`;
+
+      // Jalankan Rule-Based Matching pada semua lowongan
+      let results = companyJobs.map(job => ({
+        job,
+        match: evaluateMatch(seekerProfile, job)
+      }));
+
+      // Tahap 1: Saring berdasarkan kesesuaian bidang (kecuali pengguna centang tampilkan lintas bidang)
+      if (!showAllFields) {
+        results = results.filter(r => r.match.fieldMatch);
+      }
+
+      // Urutkan berdasarkan skor tertinggi
+      results.sort((a, b) => b.match.overallScore - a.match.overallScore);
+
+      document.getElementById('match-count-label').textContent =
+        `Menampilkan ${results.length} lowongan ${showAllFields ? '(semua bidang)' : `di bidang ${seekerProfile.field}`}`;
+
+      const container = document.getElementById('job-matches-container');
+
+      if (results.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 text-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 hc-card">
+            <p class="font-bold text-lg text-slate-800">Belum ada lowongan pada bidang "${seekerProfile.field}"</p>
+            <p class="text-sm text-slate-600 hc-muted mt-1">Centang "Tampilkan juga lowongan lintas bidang" di atas atau buka lowongan baru melalui Mode Perusahaan Mitra.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = results.map(({ job, match }) => {
+        const isApplied = appliedJobIds.has(job.id);
+        
+        // Badge status akomodasi per kebutuhan pelamar
+        const accomBadgesHtml = match.accomDetails.length > 0
+          ? match.accomDetails.map(a => {
+              if (a.status === 'ready') {
+                return `<span class="hc-badge-ready inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-900 text-xs font-bold">
+                  ✓ ${a.title}: Sudah Tersedia
+                </span>`;
+              } else if (a.status === 'preparable') {
+                return `<span class="hc-badge-prep inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold">
+                  ⚙ ${a.title}: Dapat Disiapkan
+                </span>`;
+              } else {
+                return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-900 text-xs font-bold">
+                  ! ${a.title}: Belum Tersedia
+                </span>`;
+              }
+            }).join('')
+          : `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">Tidak ada kebutuhan akomodasi khusus dipilih</span>`;
+
+        return `
+          <article class="hc-card bg-white rounded-2xl border-2 border-slate-200 hover:border-brand-teal/60 p-5 sm:p-6 transition-all shadow-xs">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 hc-muted">
+                  <span class="text-brand-navy font-extrabold">${job.company}</span>
+                  <span>•</span>
+                  <span>${job.field}</span>
+                  <span>•</span>
+                  <span>📍 ${job.location}</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">${job.title}</h3>
+                <p class="text-sm font-semibold text-slate-600 hc-muted mt-0.5">${job.salary || 'Gaji Kompetitif & Setara'}</p>
+              </div>
+
+              <!-- Skor Kecocokan -->
+              <div class="flex sm:flex-col items-center sm:items-end gap-2 shrink-0">
+                <span class="px-3.5 py-1.5 rounded-full bg-brand-teal text-white text-xs sm:text-sm font-extrabold">
+                  ${match.overallScore}% Cocok Total
+                </span>
+                <span class="text-xs font-bold text-slate-600 hc-muted">
+                  Kompetensi: ${match.skillScore}% (${match.matchedSkills.length}/${job.skills.length} keahlian)
+                </span>
+              </div>
+            </div>
+
+            <!-- Keterangan Transparansi Akomodasi (Tahap 3) -->
+            <div class="mt-4 pt-4 border-t border-slate-100">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500 hc-muted mb-2">
+                Kesiapan Akomodasi Perusahaan untuk Anda:
+              </p>
+              <div class="flex flex-wrap gap-2">
+                ${accomBadgesHtml}
+              </div>
+            </div>
+
+            <!-- Tombol Aksi -->
+            <div class="mt-5 flex flex-wrap items-center justify-end gap-3">
+              <button type="button" onclick="openJobDetailModal('${job.id}')"
+                class="hc-btn-secondary px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-sm font-bold text-slate-800">
+                Lihat Rincian 3 Tahap
+              </button>
+              <button type="button" onclick="applyToJob('${job.id}')" ${isApplied ? 'disabled' : ''}
+                class="hc-btn-primary px-5 py-2.5 rounded-xl text-sm font-bold transition-all ${isApplied ? 'bg-teal-100 text-teal-900 cursor-default' : 'bg-brand-navy hover:bg-brand-navyHover text-white'}">
+                ${isApplied ? '✓ Lamaran Terkirim' : 'Lamar dengan Percaya Diri'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function applyToJob(jobId) {
+      appliedJobIds.add(jobId);
+      const job = companyJobs.find(j => j.id === jobId);
+      renderJobMatches();
+      openJobDetailModal(jobId, true);
+      announceToScreenReader(`Lamaran Anda ke ${job.company} berhasil dikirim.`);
+    }
+
+    function openJobDetailModal(jobId, justApplied = false) {
+      const job = companyJobs.find(j => j.id === jobId);
+      const match = evaluateMatch(seekerProfile, job);
+
+      document.getElementById('modal-subtitle').textContent = `${job.company} • ${job.location}`;
+      document.getElementById('modal-title').textContent = job.title;
+
+      const body = document.getElementById('modal-body');
+      body.innerHTML = `
+        ${justApplied ? `
+          <div class="p-4 rounded-2xl bg-teal-50 border border-teal-300 text-teal-950 font-semibold">
+            ✓ <strong>Lamaran Simulasi Berhasil Dikirim!</strong> Profil kompetensi dan daftar kebutuhan akomodasi Anda telah diteruskan secara transparan kepada tim HR ${job.company}.
+          </div>
+        ` : ''}
+        <p class="leading-relaxed">${job.description}</p>
+        
+        <div class="p-4 rounded-2xl bg-slate-50 hc-card border border-slate-200 space-y-2">
+          <h4 class="font-extrabold text-slate-900">Evaluasi Tahap 2 — Keterampilan (${match.skillScore}%)</h4>
+          <p class="text-xs sm:text-sm"><strong>Keterampilan Cocok:</strong> ${match.matchedSkills.length ? match.matchedSkills.join(', ') : 'Belum ada irisan langsung'}</p>
+          ${match.missingSkills.length ? `<p class="text-xs sm:text-sm text-slate-600 hc-muted"><strong>Keterampilan Tambahan yang Diharapkan:</strong> ${match.missingSkills.join(', ')}</p>` : ''}
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 hc-card border border-slate-200 space-y-2">
+          <h4 class="font-extrabold text-slate-900">Evaluasi Tahap 3 — Rincian Kesiapan Akomodasi</h4>
+          <ul class="space-y-1.5 text-xs sm:text-sm">
+            ${match.accomDetails.map(a => `
+              <li class="flex items-center justify-between gap-2">
+                <span>• ${a.title}</span>
+                <span class="font-bold ${a.status === 'ready' ? 'text-brand-teal' : a.status === 'preparable' ? 'text-amber-700' : 'text-rose-700'}">
+                  ${a.status === 'ready' ? '✓ Sudah Tersedia' : a.status === 'preparable' ? '⚙ Dapat Disiapkan' : '! Belum Tersedia'}
+                </span>
+              </li>
+            `).join('') || '<li>Tidak ada akomodasi khusus yang dipilih pada profil.</li>'}
+          </ul>
+          ${seekerProfile.notes ? `<p class="text-xs text-slate-600 hc-muted pt-2 border-t border-slate-200"><strong>Catatan Khusus Anda:</strong> "${seekerProfile.notes}"</p>` : ''}
+        </div>
+      `;
+
+      const isApplied = appliedJobIds.has(job.id);
+      document.getElementById('modal-footer').innerHTML = `
+        <button type="button" onclick="closeDetailModal()" class="hc-btn-secondary px-5 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-700">Tutup</button>
+        <button type="button" onclick="applyToJob('${job.id}')" ${isApplied ? 'disabled' : ''}
+          class="hc-btn-primary px-6 py-2.5 rounded-xl font-bold ${isApplied ? 'bg-teal-100 text-teal-900' : 'bg-brand-navy text-white'}">
+          ${isApplied ? '✓ Sudah Dilamar' : 'Kirim Lamaran Sekarang'}
+        </button>
+      `;
+
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+
+    // =====================================================================
+    // MODE PERUSAHAAN MITRA (TAMBAH LOWONGAN & PENCOCOKAN KANDIDAT)
+    // =====================================================================
+    function renderCompanyAccomSelectors() {
+      const container = document.getElementById('company-accom-selectors');
+      container.innerHTML = ACCOMMODATIONS.map(acc => `
+        <div class="flex flex-col justify-between gap-1.5 p-2.5 rounded-xl bg-white hc-card border border-slate-200">
+          <span class="text-[11px] sm:text-xs font-bold text-slate-800 leading-tight">${acc.title}</span>
+          <select id="comp-acc-${acc.id}" aria-label="Status ${acc.title}"
+            class="hc-input w-full px-2 py-1 rounded-lg border border-slate-300 text-[11px] sm:text-xs font-bold bg-slate-50">
+            <option value="ready">Sudah Tersedia</option>
+            <option value="preparable">Dapat Disiapkan</option>
+            <option value="unavailable">Belum Tersedia</option>
+          </select>
+        </div>
+      `).join('');
+    }
+
+    function toggleCompanyForm() {
+      const form = document.getElementById('company-job-form');
+      form.classList.toggle('hidden');
+    }
+
+    function handleCreateJob(event) {
+      event.preventDefault();
+      const company = document.getElementById('job-company-name').value.trim();
+      const title = document.getElementById('job-title').value.trim();
+      const field = document.getElementById('job-field').value;
+      const location = document.getElementById('job-location').value.trim();
+      const skills = document.getElementById('job-skills').value.split(',').map(s => s.trim()).filter(Boolean);
+
+      const accommodations = {};
+      ACCOMMODATIONS.forEach(acc => {
+        accommodations[acc.id] = document.getElementById(`comp-acc-${acc.id}`).value;
+      });
+
+      const newJob = {
+        id: 'job-' + Date.now(),
+        company,
+        title,
+        field,
+        location,
+        salary: 'Kompetitif & Inklusif',
+        skills,
+        accommodations,
+        description: `Lowongan baru dibuka oleh ${company} dengan komitmen transparansi akomodasi kerja sejak tahap awal.`
+      };
+
+      companyJobs.unshift(newJob);
+      populateCompanyJobSelect();
+      document.getElementById('company-active-job-select').value = newJob.id;
+      toggleCompanyForm();
+      document.getElementById('job-title').value = '';
+      renderCandidateMatches();
+      announceToScreenReader(`Lowongan baru ${title} berhasil ditambahkan dan dicocokkan dengan kandidat.`);
+    }
+
+    function populateCompanyJobSelect() {
+      const select = document.getElementById('company-active-job-select');
+      select.innerHTML = companyJobs.map(j =>
+        `<option value="${j.id}">${j.title} — ${j.company} (${j.field})</option>`
+      ).join('');
+    }
+
+    function renderCandidateMatches() {
+      const selectedJobId = document.getElementById('company-active-job-select').value || companyJobs[0].id;
+      const job = companyJobs.find(j => j.id === selectedJobId) || companyJobs[0];
+
+      // Gabungkan profil aktif pengguna di Mode Pencari Kerja dengan kandidat contoh
+      const activeSeekerAsCandidate = {
+        id: 'cand-active-user',
+        name: `${seekerProfile.name} (Profil Simulasi Anda)`,
+        city: seekerProfile.city,
+        field: seekerProfile.field,
+        accommodations: seekerProfile.accommodations,
+        notes: seekerProfile.notes,
+        skills: seekerProfile.skills,
+        experience: seekerProfile.experience
+      };
+
+      const allCandidates = [activeSeekerAsCandidate, ...sampleCandidates];
+
+      const evaluated = allCandidates.map(cand => ({
+        cand,
+        match: evaluateMatch(cand, job)
+      })).sort((a, b) => {
+        // Prioritaskan bidang yang sama lalu skor tertinggi
+        if (a.match.fieldMatch !== b.match.fieldMatch) return b.match.fieldMatch ? 1 : -1;
+        return b.match.overallScore - a.match.overallScore;
+      });
+
+      document.getElementById('candidate-count-badge').textContent = `${evaluated.length} Kandidat Dievaluasi`;
+
+      const container = document.getElementById('candidate-matches-container');
+      container.innerHTML = evaluated.map(({ cand, match }) => {
+        const isInvited = invitedCandidateIds.has(cand.id + job.id);
+        return `
+          <article class="hc-card rounded-2xl border-2 ${match.fieldMatch ? 'border-slate-200' : 'border-dashed border-slate-300 opacity-85'} p-5 sm:p-6 bg-white space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold ${match.fieldMatch ? 'bg-teal-50 text-brand-teal' : 'bg-slate-100 text-slate-600'}">
+                    ${match.fieldMatch ? '✓ Bidang Sesuai' : 'Bidang Berbeda: ' + cand.field}
+                  </span>
+                  <span class="text-xs font-semibold text-slate-500 hc-muted">📍 ${cand.city}</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">${cand.name}</h3>
+                <p class="text-sm text-slate-600 hc-muted mt-1">${cand.experience}</p>
+              </div>
+
+              <div class="flex sm:flex-col items-center sm:items-end gap-1.5 shrink-0">
+                <span class="px-3.5 py-1.5 rounded-full bg-brand-navy text-white text-xs sm:text-sm font-extrabold">
+                  ${match.overallScore}% Kecocokan
+                </span>
+                <span class="text-xs font-bold text-slate-600 hc-muted">Keterampilan: ${match.skillScore}%</span>
+              </div>
+            </div>
+
+            <!-- Gambaran Persiapan Akomodasi bagi Perusahaan -->
+            <div class="p-4 rounded-2xl bg-slate-50 hc-card border border-slate-200/80 space-y-2">
+              <p class="text-xs font-extrabold uppercase tracking-wider text-slate-600 hc-muted">
+                Gambaran Persiapan Akomodasi Perusahaan:
+              </p>
+              <div class="flex flex-wrap gap-2">
+                ${match.accomDetails.map(a => `
+                  <span class="px-3 py-1 rounded-full text-xs font-bold ${
+                    a.status === 'ready'
+                      ? 'hc-badge-ready bg-teal-50 border border-teal-200 text-teal-900'
+                      : a.status === 'preparable'
+                        ? 'hc-badge-prep bg-amber-50 border border-amber-300 text-amber-900'
+                        : 'bg-rose-50 border border-rose-200 text-rose-900'
+                  }">
+                    ${a.title}: ${a.status === 'ready' ? 'Sudah Tersedia' : a.status === 'preparable' ? 'Perlu Disiapkan' : 'Belum Tersedia'}
+                  </span>
+                `).join('') || '<span class="text-xs text-slate-600">Tidak memerlukan akomodasi khusus</span>'}
+              </div>
+              ${cand.notes ? `<p class="text-xs text-slate-600 hc-muted pt-1"><strong>Catatan Pelamar:</strong> "${cand.notes}"</p>` : ''}
+            </div>
+
+            <div class="flex justify-end">
+              <button type="button" onclick="inviteCandidate('${cand.id}', '${job.id}', '${cand.name.replace(/'/g, "\\'")}')" ${isInvited ? 'disabled' : ''}
+                class="hc-btn-primary px-5 py-2.5 rounded-xl text-sm font-bold transition-all ${isInvited ? 'bg-teal-100 text-teal-900' : 'bg-brand-teal hover:bg-teal-700 text-white'}">
+                ${isInvited ? '✓ Undangan Wawancara Inklusif Terkirim' : 'Undang Wawancara Inklusif'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function inviteCandidate(candId, jobId, candName) {
+      invitedCandidateIds.add(candId + jobId);
+      renderCandidateMatches();
+      announceToScreenReader(`Undangan wawancara inklusif dikirim kepada ${candName}.`);
+    }
+
+    // =====================================================================
+    // NAVIGASI HALAMAN, HAMBURGER MENU & FITUR AKSESIBILITAS
+    // =====================================================================
+    function showPage(page, event) {
+      if (event) event.preventDefault();
+      currentPage = page;
+
+      const viewHome = document.getElementById('view-home');
+      const viewSeeker = document.getElementById('view-seeker');
+      const viewCompany = document.getElementById('view-company');
+
+      if (page === 'home') {
+        viewHome.classList.remove('hidden');
+        viewSeeker.classList.add('hidden');
+        viewCompany.classList.add('hidden');
+      } else {
+        viewHome.classList.add('hidden');
+        switchRole(currentRole);
+      }
+
+      // Perbarui status aktif tombol navigasi desktop & sidebar mobile
+      const navHome = document.getElementById('nav-home-desktop');
+      if (navHome) {
+        navHome.className = page === 'home'
+          ? 'px-3.5 py-1.5 rounded-xl text-sm font-bold text-sky-800 bg-sky-100/80 transition-colors'
+          : 'px-3.5 py-1.5 rounded-xl text-sm font-semibold text-stone-600 hover:text-[#2D1E17] hover:bg-stone-200/50 transition-colors';
+      }
+
+      updateSidebarActiveState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateSidebarActiveState() {
+      const sbHome = document.getElementById('sb-nav-home');
+      const sbSeeker = document.getElementById('sb-nav-seeker');
+      const sbCompany = document.getElementById('sb-nav-company');
+      if (!sbHome || !sbSeeker || !sbCompany) return;
+
+      const baseClass = 'w-full flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-[#2D1E17] text-sm transition-colors text-left ';
+      sbHome.className = baseClass + (currentPage === 'home' ? 'bg-sky-100/80 font-bold' : 'hover:bg-stone-200/50 font-semibold');
+      sbSeeker.className = baseClass + (currentPage === 'simulation' && currentRole === 'seeker' ? 'bg-sky-100/80 font-bold' : 'hover:bg-stone-200/50 font-semibold');
+      sbCompany.className = baseClass + (currentPage === 'simulation' && currentRole === 'company' ? 'bg-sky-100/80 font-bold' : 'hover:bg-stone-200/50 font-semibold');
+    }
+
+    function navigateToHomeAnchor(anchorId, event) {
+      if (event) event.preventDefault();
+      showPage('home');
+      setTimeout(() => {
+        const el = document.getElementById(anchorId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    }
+
+    function startSimulationAs(role) {
+      switchRole(role);
+      showPage('simulation');
+      if (role === 'seeker') {
+        goToStep(1);
+      }
+    }
+
+    function toggleMobileMenu() {
+      const sidebar = document.getElementById('mobile-sidebar');
+      const backdrop = document.getElementById('mobile-sidebar-backdrop');
+      const btn = document.getElementById('mobile-menu-btn');
+
+      const isHidden = sidebar.classList.toggle('hidden');
+      backdrop.classList.toggle('hidden', isHidden);
+      btn.setAttribute('aria-expanded', !isHidden);
+      document.body.style.overflow = isHidden ? '' : 'hidden';
+    }
+
+    function closeMobileMenu() {
+      const sidebar = document.getElementById('mobile-sidebar');
+      const backdrop = document.getElementById('mobile-sidebar-backdrop');
+      const btn = document.getElementById('mobile-menu-btn');
+
+      if (sidebar) sidebar.classList.add('hidden');
+      if (backdrop) backdrop.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    function switchRole(role) {
+      currentRole = role;
+      const isSeeker = role === 'seeker';
+
+      if (currentPage === 'simulation') {
+        document.getElementById('view-seeker').classList.toggle('hidden', !isSeeker);
+        document.getElementById('view-company').classList.toggle('hidden', isSeeker);
+      }
+
+      const tabSeeker = document.getElementById('tab-seeker');
+      const tabCompany = document.getElementById('tab-company');
+
+      if (tabSeeker && tabCompany) {
+        tabSeeker.setAttribute('aria-selected', isSeeker);
+        tabCompany.setAttribute('aria-selected', !isSeeker);
+      }
+
+      updateSidebarActiveState();
+
+      if (isSeeker) {
+        document.getElementById('header-substatus').textContent = `Langkah ${currentStep} dari 4 • Pencari Kerja`;
+        if (currentStep === 4) renderJobMatches();
+      } else {
+        populateCompanyJobSelect();
+        renderCandidateMatches();
+      }
+    }
+
+    function changeFontSize(delta) {
+      fontScale = Math.min(1.25, Math.max(0.85, +(fontScale + delta).toFixed(2)));
+      document.documentElement.style.setProperty('--font-scale', fontScale);
+      announceToScreenReader(`Ukuran teks diubah menjadi ${Math.round(fontScale * 100)} persen`);
+    }
+
+    function resetFontSize() {
+      fontScale = window.innerWidth < 640 ? 0.92 : 1;
+      document.documentElement.style.setProperty('--font-scale', fontScale);
+      announceToScreenReader('Ukuran teks dikembalikan ke normal');
+    }
+
+    function toggleHighContrast() {
+      const isHC = document.body.classList.toggle('high-contrast');
+      document.querySelectorAll('.hc-contrast-btn').forEach(btn => btn.setAttribute('aria-pressed', isHC));
+      announceToScreenReader(isHC ? 'Mode kontras tinggi diaktifkan' : 'Mode kontras tinggi dimatikan');
+    }
+
+    // Text-to-Speech Bahasa Indonesia menggunakan Web Speech API
+    function toggleReadPage() {
+      const btns = document.querySelectorAll('.hc-tts-btn');
+      const labels = document.querySelectorAll('.tts-label-text');
+
+      if (!('speechSynthesis' in window)) {
+        announceToScreenReader('Browser Anda tidak mendukung fitur pembaca suara otomatis.');
+        return;
+      }
+
+      if (isSpeaking) {
+        window.speechSynthesis.cancel();
+        isSpeaking = false;
+        btns.forEach(b => b.setAttribute('aria-pressed', 'false'));
+        labels.forEach(l => l.textContent = l.closest('#mobile-drawer') ? 'Bacakan Halaman' : 'Suara');
+        return;
+      }
+
+      const mainEl = document.getElementById('main-content');
+      const textToRead = mainEl.innerText.replace(/\s+/g, ' ').trim();
+      const utterance = new SpeechSynthesisUtterance(textToRead);
+      utterance.lang = 'id-ID';
+      utterance.rate = 0.95;
+
+      utterance.onend = () => {
+        isSpeaking = false;
+        btns.forEach(b => b.setAttribute('aria-pressed', 'false'));
+        labels.forEach(l => l.textContent = l.closest('#mobile-drawer') ? 'Bacakan Halaman' : 'Suara');
+      };
+
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+      isSpeaking = true;
+      btns.forEach(b => b.setAttribute('aria-pressed', 'true'));
+      labels.forEach(l => l.textContent = 'Stop Suara');
+    }
+
+    function announceToScreenReader(message) {
+      const el = document.getElementById('sr-announcer');
+      el.textContent = '';
+      setTimeout(() => { el.textContent = message; }, 50);
+    }
+
+    // Modal Umpan Balik Uji Coba
+    function openFeedbackModal() {
+      document.getElementById('fb-success-msg').classList.add('hidden');
+      document.getElementById('feedback-modal').classList.remove('hidden');
+    }
+
+    function closeFeedbackModal() {
+      document.getElementById('feedback-modal').classList.add('hidden');
+    }
+
+    function submitFeedback(e) {
+      e.preventDefault();
+      document.getElementById('fb-notes').value = '';
+      document.getElementById('fb-success-msg').classList.remove('hidden');
+      announceToScreenReader('Masukan uji coba prototype berhasil dikirim.');
+    }
+
+    // Tutup modal dengan tombol Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeMobileMenu();
+        closeDetailModal();
+        closeFeedbackModal();
+      }
+    });
+
+    // Inisialisasi Awal
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFieldOptions();
+      renderAccommodationCards();
+      renderSkillTags();
+      renderCompanyAccomSelectors();
+      populateCompanyJobSelect();
+      goToStep(1);
+      showPage('home'); // Tampilkan Menu Beranda terlebih dahulu
+    });
+  </script>
+</body>
+</html>
